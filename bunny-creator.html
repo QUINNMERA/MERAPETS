@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeraPets | Bunny Maker</title>
+    <link rel="stylesheet" href="css/bunny-creator.css">
+</head>
+
+<body>
+    <main class="creator">
+
+        <header class="creator-header">
+            <h1>Bunny Maker</h1>
+            <p>Diseñá tu propio conejito.</p>
+        </header>
+
+        <section class="preview-section">
+            <h2>Vista previa</h2>
+
+            <div id="bunny-container" aria-label="Vista previa de tu conejo">
+                <img id="bunny-base" alt="Base">
+                <img id="bunny-color" alt="Color">
+                <img id="bunny-color-lineart" alt="Lineart del color">
+                <img id="bunny-ears" alt="Orejas">
+                <img id="bunny-ears-lineart" alt="Lineart de las orejas">
+                <img id="bunny-personality" alt="Personalidad">
+            </div>
+
+            <label class="name-label" for="bunny-name">Nombre</label>
+            <input
+                id="bunny-name"
+                type="text"
+                maxlength="24"
+                placeholder="Nombre de tu conejo"
+            >
+
+            <div class="preview-buttons">
+                <button id="random-button" type="button">
+                    Generar aleatoriamente
+                </button>
+
+                <button id="save-bunny" type="button">
+                    Guardar mi Bunny
+                </button>
+            </div>
+
+            <p id="save-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="options-section">
+            <h2>Personalización</h2>
+
+            <div class="option-grid">
+
+                <label>Color
+                    <select id="color-select">
+                        <option value="blanco">Blanco</option>
+                        <option value="mononejo">Mononejo</option>
+                        <option value="negro">Negro</option>
+                        <option value="male">Male</option>
+                        <option value="jirai">Jirai</option>
+                        <option value="caramelo">Caramelo</option>
+                        <option value="kanna">Kanna</option>
+                    </select>
+                </label>
+
+                <label>Personalidad
+                    <select id="personality-select">
+                        <option value="forro.png">Forro</option>
+                        <option value="flojo.png">Flojo</option>
+                        <option value="serio.png">Serio</option>
+                        <option value="sensible.png">Sensible</option>
+                        <option value="diva.png">Diva</option>
+                        <option value="silly.png">Silly</option>
+                    </select>
+                </label>
+
+                <label>Tipo de orejas
+                    <select id="ear-type-select">
+                        <option value="caidas">Caídas</option>
+                        <option value="minilop">Minilop</option>
+                        <option value="pequenas">Pequeñas</option>
+                        <option value="normales">Normales</option>
+                    </select>
+                </label>
+
+                <label>Variante de orejas
+                    <select id="ear-variant-select"></select>
+                </label>
+
+            </div>
+
+            <p class="hint">
+                Las variantes de orejas disponibles dependen del tipo seleccionado.
+            </p>
+        </section>
+
+    </main>
+
+    <script type="module" src="js/bunny-creator.js"></script>
+</body>
+</html>
