@@ -5,8 +5,10 @@ export const colorAssets = {
   blanco: { files: ["colores/blanco.png"] },
   mononejo: { files: ["colores/mononejo.png"] },
   negro: { files: ["colores/negro.png"] },
-  male: { files: ["colores/male/Capa 1.png", "colores/male/Capa 2.png"] },
-  jirai: { files: ["colores/jirai/Capa 3.png", "colores/jirai/Capa 4.png"] },
+  male: { files: ["colores/male/Capa 1.png",] },
+  verde: { files: ["colores/male/Capa 2.png"] },
+  jirai: { files: ["colores/jirai/Capa 3.png"] },
+  rosao: { files: ["colores/jirai/Capa 4.png"] },
   caramelo: { files: ["colores/caramelo/Capa 5.png", "colores/caramelo/Capa 6.png"] },
   kanna: { files: ["colores/kanna/Capa 7.png", "colores/kanna/Capa 8.png"] }
 };
@@ -27,7 +29,7 @@ export const earAssets = {
     blanco: { color: "orejas caidas/blanco/caídas.png", lineart: "orejas caidas/blanco/Capa 9.png" },
     mononejo: { color: "orejas caidas/mononejo/caídas.png", lineart: "orejas caidas/mononejo/Capa 10.png" },
     emo: { color: "orejas caidas/emo/caídas.png", lineart: "orejas caidas/emo/Capa 11.png" },
-    male: { color: "orejas caidas/male/caídas.png", lineart: "orejas caidas/male/Capa 12.png" },
+    verde: { color: "orejas caidas/male/caídas.png", lineart: "orejas caidas/male/Capa 12.png" },
     jirai: { color: "orejas caidas/jirai/caídas.png", lineart: "orejas caidas/jirai/Capa 13.png" },
     caramelo: { color: "orejas caidas/caramelo/caídas.png", lineart: "orejas caidas/caramelo/Capa 14.png" },
     kannanejo: { color: "orejas caidas/kannanejo/caídas.png", lineart: "orejas caidas/kannanejo/Capa 15.png" }
@@ -80,7 +82,7 @@ export const earColorCompatibility = {
     blanco: "blanco",
     mononejo: "mononejo",
     negro: "emo",
-    male: "male",
+    verde: "verde",
     jirai: "jirai",
     caramelo: "caramelo",
     kanna: "kannanejo"
@@ -93,18 +95,18 @@ export const earColorCompatibility = {
     blanco: "blanco",
     mononejo: "blanco",
     negro: "negro",
-    male: "negro",
-    jirai: "verde",
+    verde: "verde",
+    jirai: "jirai",
     caramelo: "caramelo",
-    kanna: "rosa"
+    kanna: "kanna"
   },
   normales: {
     blanco: "blanco",
     mononejo: "blanco",
     negro: "negro",
-    male: "malenejo",
-    jirai: "verde",
+    verde: "verde",
+    jirai: "jirai",
     caramelo: "caramelo",
-    kanna: "rosao"
+    kanna: "kanna"
   }
 };
