@@ -68,7 +68,7 @@ body {
 }
 
 #bunny-color {
-    z-index: 2;
+    z-index: 1;
 }
 
 #bunny-color-lineart {
@@ -76,11 +76,11 @@ body {
 }
 
 #bunny-ears {
-    z-index: 4;
+    z-index: 6;
 }
 
 #bunny-ears-lineart {
-    z-index: 5;
+    z-index: 7;
 }
 
 #bunny-personality {
