@@ -44,13 +44,13 @@ const assets = {
     },
 
     personality: {
-        chimera: "base/Personalidad/chimera.png",
-        diva: "base/Personalidad/diva.png",
-        flojo: "base/Personalidad/flojo.png",
-        forro: "base/Personalidad/forro.png",
-        sensible: "base/Personalidad/sensible.png",
-        serio: "base/Personalidad/serio.png",
-        silly: "base/Personalidad/silly.png"
+        chimera: "Personalidad/chimera.png",
+        diva: "Personalidad/diva.png",
+        flojo: "Personalidad/flojo.png",
+        forro: "Personalidad/forro.png",
+        sensible: "Personalidad/sensible.png",
+        serio: "Personalidad/serio.png",
+        silly: "Personalidad/silly.png"
     },
 
     beak: {
