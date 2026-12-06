@@ -3,7 +3,7 @@ import { supabase } from "./supabase.js";
 
 console.log("MeraPets: Kiwi Maker cargado");
 
-const assetRoot = "assets/pets/Kiwi/base/";
+const assetRoot = "assets/pets/Kiwi";
 
 const saveButton = document.getElementById("save-kiwi");
 const randomButton = document.getElementById("random-button");
@@ -27,30 +27,30 @@ const layers = {
 
 const assets = {
     plumage: {
-        chimera: "Plumaje/chimera.png",
-        choco: "Plumaje/choco.png",
-        frutilla: "Plumaje/frutilla.png",
-        menta: "Plumaje/menta.png",
-        vainilla: "Plumaje/vainilla.png"
+        chimera: "base/Plumaje/chimera.png",
+        choco: "base/Plumaje/choco.png",
+        frutilla: "base/Plumaje/frutilla.png",
+        menta: "base/Plumaje/menta.png",
+        vainilla: "base/Plumaje/vainilla.png"
     },
 
-    base: "Capa 5.png",
+    base: "base/Capa 5.png",
 
     fleco: {
-        cejas: "fleco/cejas.png",
-        firulete: "fleco/firulete.png",
-        fleco: "fleco/fleco.png",
-        sonrojao: "fleco/sonrojao.png"
+        cejas: "base/Fleco/cejas.png",
+        firulete: "base/Fleco/firulete.png",
+        fleco: "base/Fleco/fleco.png",
+        sonrojao: "base/Fleco/sonrojao.png"
     },
 
     personality: {
-        chimera: "Personalidad/chimera.png",
-        diva: "Personalidad/diva.png",
-        flojo: "Personalidad/flojo.png",
-        forro: "Personalidad/forro.png",
-        sensible: "Personalidad/sensible.png",
-        serio: "Personalidad/serio.png",
-        silly: "Personalidad/silly.png"
+        chimera: "base/Personalidad/chimera.png",
+        diva: "base/Personalidad/diva.png",
+        flojo: "base/Personalidad/flojo.png",
+        forro: "base/Personalidad/forro.png",
+        sensible: "base/Personalidad/sensible.png",
+        serio: "base/Personalidad/serio.png",
+        silly: "base/Personalidad/silly.png"
     },
 
     beak: {
