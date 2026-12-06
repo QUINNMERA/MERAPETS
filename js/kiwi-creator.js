@@ -35,10 +35,10 @@ const assets = {
     base: "base/Capa 5.png",
 
     fleco: {
-        cejas: "fleco/cejas.png",
-        firulete: "fleco/firulete.png",
-        fleco: "fleco/fleco.png",
-        sonrojao: "fleco/sonrojao.png"
+        cejas: "base/fleco/cejas.png",
+        firulete: "base/fleco/firulete.png",
+        fleco: "base/fleco/fleco.png",
+        sonrojao: "base/fleco/sonrojao.png"
     },
 
     personality: {
