@@ -86,7 +86,7 @@ body {
 
 /* Ojos y expresiones siempre por encima */
 #bunny-personality {
-    z-index: 10;
+    z-index: 3;
     transform: translateY(-3%);
 }
 
