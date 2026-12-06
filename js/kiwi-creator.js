@@ -2,8 +2,8 @@
 import { supabase } from "./supabase.js";
 
 console.log("MeraPets: Kiwi Maker cargado");
-const assetRoot = "assets/pets/Kiwi/";
 
+const assetRoot = "assets/pets/Kiwi/";
 const saveButton = document.getElementById("save-kiwi");
 const randomButton = document.getElementById("random-button");
 const nameInput = document.getElementById("kiwi-name");
