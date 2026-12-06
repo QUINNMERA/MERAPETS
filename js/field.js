@@ -17,32 +17,87 @@ const basePath = "assets/pets/flan/";
 
 let playerPets = [];
 
-// CARGAR MASCOTAS DEL JUGADOR
+// EVITAR CARGAS INFINITAS
+function withTimeout(promise, description) {
+    return Promise.race([
+        promise,
+        new Promise((_, reject) => {
+            setTimeout(() => {
+                reject(new Error(
+                    "Tiempo agotado al " + description +
+                    ". Revisá tu conexión con Supabase."
+                ));
+            }, 15000);
+        })
+    ]);
+}
+
+// MOSTRAR ERROR
+function showError(error) {
+    console.error("Error en MeraPets:", error);
+
+    message.textContent = "No se pudieron cargar las mascotas: " +
+        error.message;
+
+    selector.innerHTML = "";
+
+    const option = document.createElement("option");
+    option.textContent = "Error al cargar";
+    selector.appendChild(option);
+}
+
+// CARGAR MASCOTAS
 async function loadPets() {
     try {
-        const { data: { user }, error: userError } =
-            await supabase.auth.getUser();
+        console.log("MeraPets: iniciando carga...");
 
-        if (userError || !user) {
+        message.textContent = "Conectando con Supabase...";
+        selector.innerHTML =
+            '<option value="">Conectando...</option>';
+
+        // COMPROBAR USUARIO
+        console.log("MeraPets: comprobando sesión...");
+
+        const { data, error: userError } = await withTimeout(
+            supabase.auth.getUser(),
+            "comprobar la sesión"
+        );
+
+        if (userError) throw userError;
+
+        const user = data.user;
+
+        if (!user) {
             window.location.replace("index.html");
             return;
         }
 
-        const { data: pets, error } = await supabase
-            .from("pets")
-            .select("id, name, species, personality, appearance")
-            .eq("owner_id", user.id);
+        console.log("MeraPets: usuario encontrado:", user.id);
+
+        // BUSCAR MASCOTAS
+        message.textContent = "Buscando tus mascotas...";
+        console.log("MeraPets: consultando mascotas...");
+
+        const { data: pets, error } = await withTimeout(
+            supabase
+                .from("pets")
+                .select("id, name, species, personality, appearance")
+                .eq("owner_id", user.id),
+            "buscar las mascotas"
+        );
 
         if (error) throw error;
 
         playerPets = pets || [];
+
+        console.log("MeraPets: mascotas encontradas:", playerPets);
 
         if (playerPets.length === 0) {
             window.location.replace("flan-creator.html");
             return;
         }
 
-        // LLENAR SELECTOR
+        // LLENAR MENÚ
         selector.innerHTML = "";
 
         playerPets.forEach((petData) => {
@@ -56,6 +111,7 @@ async function loadPets() {
         });
 
         // MOSTRAR PRIMERA MASCOTA
+        selector.value = playerPets[0].id;
         displayPet(playerPets[0]);
 
         // CAMBIAR MASCOTA
@@ -73,24 +129,16 @@ async function loadPets() {
 
         startMovement();
 
+        console.log("MeraPets: pradera cargada correctamente.");
+
     } catch (error) {
-    console.error("Error cargando mascotas:", error);
-
-    message.textContent =
-        "Error: " + error.message;
-
-    selector.innerHTML = "";
-
-    const option = document.createElement("option");
-    option.textContent = "Error al cargar mascotas";
-    selector.appendChild(option);
-}
+        showError(error);
+    }
 }
 
 // MOSTRAR MASCOTA
 function displayPet(flan) {
 
-    // Por ahora solamente tenemos configurado el aspecto del Flan.
     if (flan.species !== "flan") {
         message.textContent =
             "Esta especie todavía no está disponible en la pradera.";
@@ -138,7 +186,7 @@ function startMovement() {
         const field = document.getElementById("field");
 
         const availableSpace =
-            field.clientWidth - pet.offsetWidth;
+            Math.max(0, field.clientWidth - pet.offsetWidth);
 
         const nextPosition = positions[currentPosition];
         const nextLeft = availableSpace * nextPosition;
