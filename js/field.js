@@ -74,10 +74,17 @@ async function loadPets() {
         startMovement();
 
     } catch (error) {
-        console.error("Error cargando mascotas:", error);
-        message.textContent =
-            "No se pudieron cargar tus mascotas: " + error.message;
-    }
+    console.error("Error cargando mascotas:", error);
+
+    message.textContent =
+        "Error: " + error.message;
+
+    selector.innerHTML = "";
+
+    const option = document.createElement("option");
+    option.textContent = "Error al cargar mascotas";
+    selector.appendChild(option);
+}
 }
 
 // MOSTRAR MASCOTA
