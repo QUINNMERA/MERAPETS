@@ -41,7 +41,10 @@ body {
     cursor: pointer;
     transition: left 1.5s linear;
     z-index: 2;
+    transform: scaleX(1);
+    transition: left 1.5s linear, transform 0.2s ease;
 }
+
 
 #pet img {
     position: absolute;
@@ -65,11 +68,11 @@ body {
 }
 
 #pet-extra {
-    z-index: 4;
+    z-index: 5;
 }
 
 #pet-lineart {
-    z-index: 5;
+    z-index: 1;
 }
 
 /* Nombre de la mascota */
