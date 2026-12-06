@@ -25,11 +25,11 @@ const layers = {
 };
 const assets = {
     plumage: {
-        chimera: "Plumaje/chimera.png",
-        choco: "Plumaje/choco.png",
-        frutilla: "Plumaje/frutilla.png",
-        menta: "Plumaje/menta.png",
-        vainilla: "Plumaje/vainilla.png"
+        chimera: "base/Plumaje/chimera.png",
+        choco: "base/Plumaje/choco.png",
+        frutilla: "base/Plumaje/frutilla.png",
+        menta: "base/Plumaje/menta.png",
+        vainilla: "base/Plumaje/vainilla.png"
     },
 
     base: "base/Capa 5.png",
