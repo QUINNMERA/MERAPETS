@@ -91,10 +91,16 @@ function randomizeSelect(select) {
     select.selectedIndex = Math.floor(Math.random() * options.length);
 }
 
-function randomizeCrocodile() {
-    Object.values(controls).forEach(randomizeSelect);
-    updateCrocodile();
-}
+Object.entries(controls).forEach(([name, control]) => {
+    if (!control) {
+        console.error(
+            `No se encontró el selector "${name}". Revisá su ID en crocodile-creator.html`
+        );
+        return;
+    }
+
+    control.addEventListener("change", updateCrocodile);
+});
 
 async function checkBetaAccess() {
     const { data: { user }, error: authError } = await supabase.auth.getUser();
