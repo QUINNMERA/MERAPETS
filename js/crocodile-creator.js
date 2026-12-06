@@ -12,15 +12,8 @@ const saveMessage = document.getElementById("save-message");
 
 const controls = {
     color: document.getElementById("color-select"),
-
-    // Estos cuatro selectores contienen las opciones de cada tipo de cola.
-    // colorA corresponde a la cola albina.
-    colorA: document.getElementById("color-a-select"),
-    tailM: document.getElementById("tail-m-select"),
-    tailSat: document.getElementById("tail-sat-select"),
-    vdc: document.getElementById("vdc-select"),
-
-    eyes: document.getElementById("eyes-select"),
+    pattern: document.getElementById("color-pattern-select"),
+    personality: document.getElementById("personality-select"),
     teeth: document.getElementById("teeth-select"),
     extra: document.getElementById("extra-select")
 };
@@ -28,29 +21,41 @@ const controls = {
 const layers = {
     body: document.getElementById("croc-body"),
     color: document.getElementById("croc-color"),
-
-    // Cada una representa una variante alternativa de cola.
-    colorA: document.getElementById("croc-color-a"),
-    tailM: document.getElementById("croc-tail-m"),
-    tailSat: document.getElementById("croc-tail-sat"),
-    vdc: document.getElementById("croc-vdc"),
-
-    eyes: document.getElementById("croc-eyes"),
+    pattern: document.getElementById("croc-color-pattern"),
+    personality: document.getElementById("croc-personality"),
     teeth: document.getElementById("croc-teeth"),
     extra: document.getElementById("croc-extra")
 };
 
-let currentUser = null;
 let isSaving = false;
 
-// Convierte los nombres de las carpetas en rutas válidas.
+// Relación entre cada color y su carpeta de patrones.
+const colorFolders = {
+    "verde (PD).png": "vdc",
+    "albino.png": "a",
+    "Melanismo.png": "colas M",
+    "satan.png": "colas Sat"
+};
+
+// Algunos archivos tienen nombres diferentes según la carpeta.
+function getPatternFilename(color, pattern) {
+    if (
+        color === "verde (PD).png" &&
+        pattern === "polígono.png"
+    ) {
+        return "polígono (PD).png";
+    }
+
+    return pattern;
+}
+
 function assetPath(...parts) {
     return assetRoot + parts
         .map(part => encodeURIComponent(part))
         .join("/");
 }
 
-function setLayer(image, path) {
+function setLayer(image, path, fallbackPaths = []) {
     if (!image) return;
 
     if (!path) {
@@ -59,172 +64,116 @@ function setLayer(image, path) {
         return;
     }
 
+    const paths = [path, ...fallbackPaths];
+    let currentAttempt = 0;
+
     image.style.display = "block";
 
     image.onerror = () => {
-        console.error("No se encontró el recurso:", path);
+        currentAttempt++;
+
+        if (currentAttempt < paths.length) {
+            console.warn(
+                "Probando ruta alternativa:",
+                paths[currentAttempt]
+            );
+
+            image.src = paths[currentAttempt];
+            return;
+        }
+
+        console.error("No se encontró la imagen:", path);
         image.style.display = "none";
     };
 
-    image.src = path;
-}
-
-function hideAllTails() {
-    setLayer(layers.colorA, null);
-    setLayer(layers.tailM, null);
-    setLayer(layers.tailSat, null);
-    setLayer(layers.vdc, null);
-}
-
-// Detecta el color seleccionado usando el valor o el texto de la opción.
-function getColorType() {
-    const option = controls.color.selectedOptions[0];
-
-    const selected = (
-        controls.color.value + " " + (option?.textContent || "")
-    ).toLowerCase();
-
-    if (
-        selected.includes("albino") ||
-        selected.includes("color a") ||
-        selected === "a" ||
-        selected.includes("a.png")
-    ) {
-        return "albino";
-    }
-
-    if (
-        selected.includes("melanismo") ||
-        selected.includes("melanism") ||
-        selected === "m" ||
-        selected.includes("m.png")
-    ) {
-        return "melanismo";
-    }
-
-    if (
-        selected.includes("satán") ||
-        selected.includes("satan") ||
-        selected.includes("sat")
-    ) {
-        return "satan";
-    }
-
-    if (
-        selected.includes("verde") ||
-        selected.includes("green") ||
-        selected.includes("vdc")
-    ) {
-        return "verde";
-    }
-
-    return null;
-}
-
-// Devuelve el selector y la capa correspondientes al color.
-function getTailForColor(colorType) {
-    const tailOptions = {
-        verde: {
-            control: controls.vdc,
-            layer: layers.vdc,
-            folder: "vdc",
-            key: "vdc"
-        },
-
-        satan: {
-            control: controls.tailSat,
-            layer: layers.tailSat,
-            folder: "colas Sat",
-            key: "tail_sat"
-        },
-
-        melanismo: {
-            control: controls.tailM,
-            layer: layers.tailM,
-            folder: "colas M",
-            key: "tail_m"
-        },
-
-        albino: {
-            control: controls.colorA,
-            layer: layers.colorA,
-            folder: "a",
-            key: "tail_a"
-        }
-    };
-
-    return tailOptions[colorType] || null;
+    image.src = paths[0];
 }
 
 function getAppearance() {
-    const colorType = getColorType();
-    const tail = getTailForColor(colorType);
+    const color = controls.color.value;
+    const folder = colorFolders[color];
+    const pattern = controls.pattern.value;
 
     return {
-        color: controls.color.value,
-        color_type: colorType,
-
-        tail: tail ? {
-            variant: tail.key,
-            file: tail.control?.value || null
-        } : null,
-
-        eyes: controls.eyes.value,
+        color,
+        pattern: {
+            folder,
+            file: getPatternFilename(color, pattern)
+        },
+        personality: controls.personality.value,
         teeth: controls.teeth.value,
         extra: controls.extra.value || null
     };
 }
 
 function updateCrocodile() {
-    const colorType = getColorType();
-    const tail = getTailForColor(colorType);
+    const appearance = getAppearance();
 
-    setLayer(layers.body, assetPath("base", "cuerpo.png"));
+    // Cuerpo base.
+    setLayer(
+        layers.body,
+        assetPath("base", "cuerpo.png")
+    );
 
-    // Capa del color elegido.
+    // Color del cocodrilo.
     setLayer(
         layers.color,
-        controls.color.value
-            ? assetPath("color", controls.color.value)
-            : null
+        assetPath("color", appearance.color)
     );
 
-    // Primero ocultamos todas las colas.
-    hideAllTails();
-
-    // Después mostramos solamente la cola compatible con el color.
-    if (tail && tail.control?.value) {
-        setLayer(
-            tail.layer,
-            assetPath("color", tail.folder, tail.control.value)
-        );
-    }
-
+    // Patrón y cola correspondientes al color seleccionado.
     setLayer(
-        layers.eyes,
-        controls.eyes.value
-            ? assetPath("base", "Ojos", controls.eyes.value)
-            : null
+        layers.pattern,
+        assetPath(
+            "color",
+            appearance.pattern.folder,
+            appearance.pattern.file
+        )
     );
 
+    // Personalidad: los ojos.
+    setLayer(
+        layers.personality,
+        assetPath(
+            "base",
+            "Ojos",
+            appearance.personality
+        )
+    );
+
+    // Dientes.
     setLayer(
         layers.teeth,
-        controls.teeth.value
-            ? assetPath("base", "diente", controls.teeth.value)
-            : null
+        assetPath(
+            "base",
+            "diente",
+            appearance.teeth
+        )
     );
 
-    setLayer(
-        layers.extra,
-        controls.extra.value
-            ? assetPath("base", "extra", controls.extra.value)
-            : null
-    );
+    // Extra opcional.
+    if (appearance.extra) {
+        const extraPath = assetPath(
+            "base",
+            "extra",
+            appearance.extra
+        );
+
+        // La captura de archivos parece mostrar "nojcao.png",
+        // mientras que el HTML tiene "nojao.png".
+        const fallbackPaths =
+            appearance.extra === "nojao.png"
+                ? [assetPath("base", "extra", "nojcao.png")]
+                : [];
+
+        setLayer(layers.extra, extraPath, fallbackPaths);
+    } else {
+        setLayer(layers.extra, null);
+    }
 }
 
-// Selecciona una opción aleatoria, ignorando opciones vacías.
 function randomizeSelect(select) {
-    if (!select || select.disabled) return;
+    if (!select) return;
 
     const options = Array.from(select.options).filter(option =>
         !option.disabled && option.value !== ""
@@ -232,33 +181,25 @@ function randomizeSelect(select) {
 
     if (options.length === 0) return;
 
-    const randomOption = options[
-        Math.floor(Math.random() * options.length)
-    ];
+    const randomIndex = Math.floor(
+        Math.random() * options.length
+    );
 
-    select.value = randomOption.value;
+    select.selectedIndex = Array.from(select.options)
+        .indexOf(options[randomIndex]);
 }
 
 function randomizeCrocodile() {
     randomizeSelect(controls.color);
-
-    // Primero identificamos el color aleatorio.
-    const colorType = getColorType();
-    const tail = getTailForColor(colorType);
-
-    // Elegimos únicamente una cola compatible.
-    if (tail) {
-        randomizeSelect(tail.control);
-    }
-
-    randomizeSelect(controls.eyes);
+    randomizeSelect(controls.pattern);
+    randomizeSelect(controls.personality);
     randomizeSelect(controls.teeth);
     randomizeSelect(controls.extra);
 
     updateCrocodile();
 }
 
-// Escuchamos los cambios una sola vez.
+// Actualizar la vista previa al cambiar cualquier opción.
 Object.values(controls).forEach(control => {
     if (control) {
         control.addEventListener("change", updateCrocodile);
@@ -277,8 +218,6 @@ async function checkBetaAccess() {
         window.location.replace("index.html");
         return false;
     }
-
-    currentUser = user;
 
     const { data: profile, error: profileError } = await supabase
         .from("profiles")
@@ -325,22 +264,6 @@ async function saveCrocodile() {
         return;
     }
 
-    const appearance = getAppearance();
-
-    if (!appearance.color_type) {
-        saveMessage.textContent =
-            "No pude reconocer el color seleccionado. Revisá las opciones del selector.";
-
-        return;
-    }
-
-    if (!appearance.tail?.file) {
-        saveMessage.textContent =
-            "Elegí una cola para el color seleccionado.";
-
-        return;
-    }
-
     isSaving = true;
     saveButton.disabled = true;
     randomButton.disabled = true;
@@ -361,6 +284,7 @@ async function saveCrocodile() {
             );
         }
 
+        // Volvemos a comprobar el acceso beta antes de guardar.
         const { data: profile, error: profileError } = await supabase
             .from("profiles")
             .select("is_beta_tester")
@@ -375,6 +299,7 @@ async function saveCrocodile() {
             );
         }
 
+        const appearance = getAppearance();
         const now = new Date().toISOString();
 
         const { error: insertError } = await supabase
@@ -385,7 +310,7 @@ async function saveCrocodile() {
                 name,
                 slot: "crocodile",
                 species: "crocodile",
-                personality: appearance.eyes,
+                personality: appearance.personality,
                 appearance,
                 needs: {
                     hunger: 100,
