@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeraPets | Crocodile Maker</title>
+    <link rel="stylesheet" href="css/crocodile-creator.css">
+</head>
+<body>
+    <main class="creator">
+        <header class="creator-header">
+            <h1>Crocodile Maker</h1>
+            <p>Diseñá tu propio cocodrilo.</p>
+        </header>
+
+        <section class="preview-section">
+            <h2>Vista previa</h2>
+            <div id="crocodile-container" aria-label="Vista previa de tu cocodrilo">
+                <img id="croc-body" alt="Cuerpo">
+                <img id="croc-color" alt="Color">
+                <img id="croc-color-a" alt="Variante de color A">
+                <img id="croc-tail-m" alt="Cola M">
+                <img id="croc-tail-sat" alt="Cola Sat">
+                <img id="croc-vdc" alt="VDC">
+                <img id="croc-eyes" alt="Ojos">
+                <img id="croc-teeth" alt="Dientes">
+                <img id="croc-extra" alt="Extra">
+            </div>
+
+            <label class="name-label" for="crocodile-name">Nombre</label>
+            <input id="crocodile-name" type="text" maxlength="24" placeholder="Nombre de tu cocodrilo">
+
+            <div class="preview-buttons">
+                <button id="random-button" type="button">Generar aleatoriamente</button>
+                <button id="save-crocodile" type="button">Guardar mi cocodrilo</button>
+            </div>
+            <p id="save-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="options-section">
+            <h2>Personalización</h2>
+
+            <div class="option-grid">
+                <label>Color principal
+                    <select id="color-select">
+                        <option value="verde (PD).png">Verde</option>
+                        <option value="albino.png">Albino</option>
+                        <option value="Melanismo.png">Melanismo</option>
+                        <option value="satan.png">Satán</option>
+                    </select>
+                </label>
+
+                <label>Variante A
+                    <select id="color-a-select">
+                        <option value="paradita.png">Paradita</option>
+                        <option value="polígono.png">Polígono</option>
+                    </select>
+                </label>
+
+                <label>Colas M
+                    <select id="tail-m-select">
+                        <option value="paradita.png">Paradita</option>
+                        <option value="polígono.png">Polígono</option>
+                    </select>
+                </label>
+
+                <label>Colas Sat
+                    <select id="tail-sat-select">
+                        <option value="paradita.png">Paradita</option>
+                        <option value="polígono.png">Polígono</option>
+                    </select>
+                </label>
+
+                <label>VDC
+                    <select id="vdc-select">
+                        <option value="paradita.png">Paradita</option>
+                        <option value="polígono (PD).png">Polígono</option>
+                    </select>
+                </label>
+
+                <label>Ojos
+                    <select id="eyes-select">
+                        <option value="cordero.png">Cordero</option>
+                        <option value="hembra.png">Hembra</option>
+                        <option value="macho.png">Macho</option>
+                    </select>
+                </label>
+
+                <label>Dientes
+                    <select id="teeth-select">
+                        <option value="Drácula.png">Drácula</option>
+                        <option value="muchos (PD).png">Muchos</option>
+                        <option value="nerd.png">Nerd</option>
+                    </select>
+                </label>
+
+                <label>Extra
+                    <select id="extra-select">
+                        <option value="">Ninguno</option>
+                        <option value="firulete.png">Firulete</option>
+                        <option value="nojao.png">Nojao</option>
+                    </select>
+                </label>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="js/crocodile-creator.js"></script>
+</body>
+</html>
