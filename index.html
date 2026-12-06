@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merapets ALPHA Online</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+<div class="login-box">
+    <h1>Paradise Online</h1>
+    <p class="subtitle">Your little paradise awaits!</p>
+
+    <form id="auth-form">
+        <input
+            id="email"
+            type="email"
+            placeholder="Email"
+            autocomplete="email"
+            required
+        >
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Password (mínimo 8 caracteres)"
+            autocomplete="current-password"
+            minlength="8"
+            required
+        >
+
+        <button id="submit-button" type="submit">
+            Iniciar sesión
+        </button>
+    </form>
+
+    <button class="switch" id="switch-mode" type="button">
+        ¿No tenés cuenta? Registrate
+    </button>
+
+    <button id="logout-button" type="button" hidden>
+        Cerrar sesión
+    </button>
+
+    <p id="message" aria-live="polite"></p>
+</div>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>

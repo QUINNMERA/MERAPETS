@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Paradise Online | Flan Creator</title>
+
+    <link rel="stylesheet" href="css/flan-creator.css">
+</head>
+
+<body>
+
+    <main class="creator">
+
+        <header>
+            <h1>Flan Creator</h1>
+            <p>Diseñá tu propio pequeño dios del postre.</p>
+        </header>
+
+        <section class="preview-section">
+
+            <h2>Vista previa</h2>
+
+            <div class="option-group">
+    <label for="flan-name">Nombre de tu Flan</label>
+    <input
+        type="text"
+        id="flan-name"
+        placeholder="Ej: Rabanito"
+        maxlength="20"
+        required
+    >
+</div>
+            <div id="flan-container">
+                <img id="flan-body" alt="Sabor">
+                <img id="flan-lineart" src="assets/pets/flan/mainbody/base.png" alt="">
+                <img id="flan-personality" alt="Personalidad">
+                <img id="flan-mouth" alt="Boca">
+                <img id="flan-extra" alt="Extra">
+
+            </div>
+
+            <button id="random-button">
+                Generar aleatoriamente
+            </button>
+
+            <button id="save-flan">
+                 Guardar mi Flan
+            </button>
+
+<p id="save-message"></p>
+
+        </section>
+
+        <section class="options-section">
+
+            <h2>Personalización</h2>
+
+            <div class="option-group">
+                <label for="flavor-select">Sabor</label>
+                <select id="flavor-select">
+                    <option value="chocolate.png">Sabor 1</option>
+                    <option value="vainilla.png">Sabor 2</option>
+                    <option value="frutilla.png">Sabor 3</option>
+                </select>
+            </div>
+
+            <div class="option-group">
+                <label for="personality-select">Personalidad</label>
+                <select id="personality-select">
+                    <option value="diva.png">Personalidad 1</option>
+                    <option value="sensible.png">Personalidad 2</option>
+                    <option value="forro.png">Personalidad 3</option>
+                    <option value="sensible.png">Personalidad 4</option>
+                    <option value="serio.png">Personalidad 5</option>
+                    <option value="silly.png">Personalidad 6</option>
+                    <option value="vago.png">Personalidad 6</option>
+                </select>
+            </div>
+
+            <div class="option-group">
+                <label for="mouth-select">Boca</label>
+                <select id="mouth-select">
+                    <option value="bigote.png">Boca 1</option>
+                    <option value="decepcionado.png">Boca 2</option>
+                    <option value="gato.png">Boca 3</option>
+                </select>
+            </div>
+
+            <div class="option-group">
+                <label for="extra-select">Extra</label>
+                <select id="extra-select">
+                    <option value="ddl.png">Extra 1</option>
+                    <option value="ddl2.png">Extra 2</option>
+                </select>
+            </div>
+
+        </section>
+
+    </main>
+<script type="module" src="js/flan-creator.js"></script>
+
+</body>
+</html>

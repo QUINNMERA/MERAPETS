@@ -1,0 +1,95 @@
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: #dff4e8;
+            color: #426354;
+        }
+
+        .login-box {
+            width: min(90%, 400px);
+            padding: 35px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 8px 25px #00000015;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            color: #579b7b;
+        }
+
+        .subtitle {
+            margin-bottom: 25px;
+            color: #829b8d;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            border: 2px solid #d8eee1;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #80cba2;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 12px;
+            background: #80cba2;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #65b98a;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .switch {
+            margin-top: 20px;
+            background: none;
+            color: #579b7b;
+            font-size: 14px;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .success {
+            color: #329765;
+        }
+
+        .error {
+            color: #d45c68;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
