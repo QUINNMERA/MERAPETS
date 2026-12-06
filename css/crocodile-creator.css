@@ -1,6 +1,4 @@
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -24,24 +22,17 @@ body {
     text-align: center;
 }
 
-.creator-header h1 {
-    margin: 0 0 8px;
-}
+.creator-header h1 { margin: 0 0 8px; }
+.creator-header p { margin: 0; }
 
-.creator-header p {
-    margin: 0;
-}
-
-.preview-section,
-.options-section {
+.preview-section, .options-section {
     padding: 22px;
     border-radius: 18px;
     background: #f8fff4;
     box-shadow: 0 4px 14px #315d3620;
 }
 
-.preview-section h2,
-.options-section h2 {
+.preview-section h2, .options-section h2 {
     margin-top: 0;
     text-align: center;
 }
@@ -62,16 +53,13 @@ body {
     pointer-events: none;
 }
 
-/* Orden de las capas: cuerpo, colores, rasgos y accesorios. */
+/* Orden: cuerpo, color, patrón único, personalidad, dientes y extra. */
 #croc-body { z-index: 1; }
 #croc-color { z-index: 2; }
-#croc-color-a { z-index: 3; }
-#croc-tail-m { z-index: 4; }
-#croc-tail-sat { z-index: 5; }
-#croc-vdc { z-index: 6; }
-#croc-eyes { z-index: 7; }
-#croc-teeth { z-index: 8; }
-#croc-extra { z-index: 9; }
+#croc-color-pattern { z-index: 3; }
+#croc-personality { z-index: 4; }
+#croc-teeth { z-index: 5; }
+#croc-extra { z-index: 6; }
 
 .name-label {
     display: block;
@@ -80,8 +68,7 @@ body {
     font-weight: bold;
 }
 
-#crocodile-name,
-.option-grid select {
+#crocodile-name, .option-grid select {
     width: 100%;
     padding: 10px;
     border: 1px solid #b8d8ad;
@@ -108,14 +95,8 @@ button {
     cursor: pointer;
 }
 
-button:hover {
-    background: #356b39;
-}
-
-button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-}
+button:hover { background: #356b39; }
+button:disabled { opacity: .6; cursor: wait; }
 
 #save-message {
     min-height: 20px;
@@ -138,11 +119,16 @@ button:disabled {
     font-weight: bold;
 }
 
+.hint {
+    color: #547354;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
 @media (max-width: 700px) {
     body { padding: 14px; }
     .creator { grid-template-columns: 1fr; }
     .creator-header { grid-column: auto; }
-    .option-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 380px) {

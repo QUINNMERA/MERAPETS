@@ -17,12 +17,9 @@
             <h2>Vista previa</h2>
             <div id="crocodile-container" aria-label="Vista previa de tu cocodrilo">
                 <img id="croc-body" alt="Cuerpo">
-                <img id="croc-color" alt="Color">
-                <img id="croc-color-a" alt="Variante de color A">
-                <img id="croc-tail-m" alt="Cola M">
-                <img id="croc-tail-sat" alt="Cola Sat">
-                <img id="croc-vdc" alt="VDC">
-                <img id="croc-eyes" alt="Ojos">
+                <img id="croc-color" alt="Color base">
+                <img id="croc-color-pattern" alt="Patrón del color">
+                <img id="croc-personality" alt="Personalidad">
                 <img id="croc-teeth" alt="Dientes">
                 <img id="croc-extra" alt="Extra">
             </div>
@@ -39,9 +36,8 @@
 
         <section class="options-section">
             <h2>Personalización</h2>
-
             <div class="option-grid">
-                <label>Color principal
+                <label>Color
                     <select id="color-select">
                         <option value="verde (PD).png">Verde</option>
                         <option value="albino.png">Albino</option>
@@ -50,37 +46,16 @@
                     </select>
                 </label>
 
-                <label>Variante A
-                    <select id="color-a-select">
+                <label>Patrón de color
+                    <select id="color-pattern-select">
                         <option value="paradita.png">Paradita</option>
                         <option value="polígono.png">Polígono</option>
                     </select>
                 </label>
 
-                <label>Colas M
-                    <select id="tail-m-select">
-                        <option value="paradita.png">Paradita</option>
-                        <option value="polígono.png">Polígono</option>
-                    </select>
-                </label>
-
-                <label>Colas Sat
-                    <select id="tail-sat-select">
-                        <option value="paradita.png">Paradita</option>
-                        <option value="polígono.png">Polígono</option>
-                    </select>
-                </label>
-
-                <label>VDC
-                    <select id="vdc-select">
-                        <option value="paradita.png">Paradita</option>
-                        <option value="polígono (PD).png">Polígono</option>
-                    </select>
-                </label>
-
-                <label>Ojos
-                    <select id="eyes-select">
-                        <option value="cordero.png">Cordero</option>
+                <label>Personalidad
+                    <select id="personality-select">
+                        <option value="cordero.png">Cordero degollado</option>
                         <option value="hembra.png">Hembra</option>
                         <option value="macho.png">Macho</option>
                     </select>
@@ -102,6 +77,7 @@
                     </select>
                 </label>
             </div>
+            <p class="hint">El patrón cambia según el color elegido. Solo se muestra una variante a la vez.</p>
         </section>
     </main>
 
