@@ -84,7 +84,7 @@ body {
 }
 
 #bunny-personality {
-    z-index: 2;
+    transform: translateY(-3%);
 }
 
 .name-label {
