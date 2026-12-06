@@ -9,7 +9,6 @@ const saveButton = document.getElementById("save-crocodile");
 const randomButton = document.getElementById("random-button");
 const nameInput = document.getElementById("crocodile-name");
 const saveMessage = document.getElementById("save-message");
-
 const controls = {
     color: document.getElementById("color-select"),
     pattern: document.getElementById("color-pattern-select"),
@@ -17,6 +16,16 @@ const controls = {
     teeth: document.getElementById("teeth-select"),
     extra: document.getElementById("extra-select")
 };
+
+for (const [name, element] of Object.entries(controls)) {
+    if (!element) {
+        console.error(
+            `FALTA EL SELECTOR: ${name}. Revisá su ID en crocodile-creator.html`
+        );
+    } else {
+        console.log(`Selector encontrado: ${name}`, element);
+    }
+}
 
 const layers = {
     body: document.getElementById("croc-body"),
