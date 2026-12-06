@@ -169,7 +169,6 @@ function renderBunny(root, data) {
     addLayer(root, "bunny-personality",
         `${base}personalidades/${cleanFile(data.personality)}`);
 
-    // Las rutas de las orejas vienen guardadas desde Bunny Maker.
     if (ears.color_asset) {
         addLayer(root, "bunny-ears",
             `${base}${ears.color_asset}`);
@@ -179,6 +178,43 @@ function renderBunny(root, data) {
         addLayer(root, "bunny-ears-lineart",
             `${base}${ears.lineart_asset}`);
     }
+}
+
+// KIWI 🥝
+function renderKiwi(root, data) {
+    const a = data.appearance || {};
+    const base = "assets/pets/Kiwi/";
+
+    // Plumaje
+    const plumage = cleanFile(a.plumage);
+
+    // Capa fija
+    const baseLayer = a.base_asset || "base/Capa 5.png";
+
+    // Fleco
+    const fleco = cleanFile(a.fleco);
+
+    // Personalidad
+    const personality = cleanFile(a.personality || data.personality);
+
+    // Pico
+    const beak = cleanFile(a.beak);
+
+    // Orden de las capas: plumaje, base, fleco, personalidad y pico.
+    addLayer(root, "kiwi-plumage",
+        `${base}base/Plumaje/${plumage}`);
+
+    addLayer(root, "kiwi-base",
+        `${base}${baseLayer}`);
+
+    addLayer(root, "kiwi-fleco",
+        `${base}base/fleco/${fleco}`);
+
+    addLayer(root, "kiwi-personality",
+        `${base}Personalidad/${personality}`);
+
+    addLayer(root, "kiwi-beak",
+        `${base}pico/${beak}`);
 }
 
 // CREAR MASCOTA EN LA PRADERA
@@ -200,6 +236,8 @@ function createPetNode(data, index) {
         renderCrocodile(art, data);
     } else if (data.species === "bunny") {
         renderBunny(art, data);
+    } else if (data.species === "kiwi") {
+        renderKiwi(art, data);
     } else {
         const unknown = document.createElement("span");
         unknown.className = "field-pet-unknown";
