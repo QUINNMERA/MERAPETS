@@ -85,22 +85,19 @@ function startMovement() {
             field.clientWidth - pet.offsetWidth;
 
         const nextPosition = positions[currentPosition];
+        const nextLeft = availableSpace * nextPosition;
 
-        const currentLeft = parseFloat(pet.style.left) || pet.offsetLeft;
-const nextLeft = availableSpace * nextPosition;
+        const currentLeft = pet.offsetLeft;
 
-// Si va hacia la izquierda, mira hacia la izquierda.
-// Si va hacia la derecha, mira hacia la derecha.
-if (nextLeft < currentLeft) {
-    pet.style.transform = "scaleX(-1)";
-} else if (nextLeft > currentLeft) {
-    pet.style.transform = "scaleX(1)";
-}
+        // Orientación según la dirección
+        if (nextLeft < currentLeft) {
+            pet.style.transform = "scaleX(-1)";
+        } else if (nextLeft > currentLeft) {
+            pet.style.transform = "scaleX(1)";
+        }
 
-pet.style.left = nextLeft + "px";
-        pet.style.left =
-            (availableSpace * nextPosition) + "px";
-            
+        // Mover el Flan
+        pet.style.left = nextLeft + "px";
 
         currentPosition++;
 
