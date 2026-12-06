@@ -1,0 +1,189 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px;
+    font-family: 'Fredoka', sans-serif;
+    color: #29432d;
+    background: #8bcf75;
+}
+
+.creator {
+    width: min(100%, 1000px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(280px, 1fr);
+    gap: 22px;
+}
+
+.creator-header {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.creator-header h1 {
+    margin: 0 0 8px;
+}
+
+.creator-header p {
+    margin: 0;
+}
+
+.preview-section,
+.options-section {
+    padding: 22px;
+    border-radius: 18px;
+    background: #f8fff4;
+    box-shadow: 0 4px 14px #315d3620;
+}
+
+.preview-section h2,
+.options-section h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+/* VISTA PREVIA */
+
+#kiwi-container {
+    position: relative;
+    width: min(100%, 360px);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 18px;
+}
+
+#kiwi-container img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* CAPAS DEL KIWI */
+
+#kiwi-plumage {
+    z-index: 1;
+}
+
+#kiwi-base {
+    z-index: 2;
+}
+
+#kiwi-fleco {
+    z-index: 3;
+}
+
+#kiwi-personality {
+    z-index: 4;
+}
+
+#kiwi-beak {
+    z-index: 5;
+}
+
+/* NOMBRE */
+
+.name-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#kiwi-name,
+.option-grid select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b8d8ad;
+    border-radius: 9px;
+    background: white;
+    color: #29432d;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* BOTONES */
+
+.preview-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+button {
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #477f48;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #356b39;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+#save-message {
+    min-height: 20px;
+    margin-bottom: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* OPCIONES */
+
+.option-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.option-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hint {
+    color: #547354;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    body {
+        padding: 14px;
+    }
+
+    .creator {
+        grid-template-columns: 1fr;
+    }
+
+    .creator-header {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 380px) {
+    .option-grid {
+        grid-template-columns: 1fr;
+    }
+}

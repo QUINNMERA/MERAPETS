@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MeraPets | Kiwi Maker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/kiwi-creator.css">
+</head>
+
+<body>
+    <main class="creator">
+
+        <header class="creator-header">
+            <h1>Kiwi Maker</h1>
+            <p>Diseñá tu propio pajarito.</p>
+        </header>
+
+        <section class="preview-section">
+            <h2>Vista previa</h2>
+
+            <div id="kiwi-container" aria-label="Vista previa de tu Kiwi">
+                <img id="kiwi-plumage" alt="Color del plumaje">
+                <img id="kiwi-base" alt="Base fija">
+                <img id="kiwi-fleco" alt="Fleco">
+                <img id="kiwi-personality" alt="Personalidad">
+                <img id="kiwi-beak" alt="Pico">
+            </div>
+
+            <label class="name-label" for="kiwi-name">Nombre</label>
+            <input
+                id="kiwi-name"
+                type="text"
+                maxlength="24"
+                placeholder="Nombre de tu Kiwi"
+            >
+
+            <div class="preview-buttons">
+                <button id="random-button" type="button">
+                    Generar aleatoriamente
+                </button>
+
+                <button id="save-kiwi" type="button">
+                    Guardar mi Kiwi
+                </button>
+            </div>
+
+            <p id="save-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="options-section">
+            <h2>Personalización</h2>
+
+            <div class="option-grid">
+
+                <label>Color del plumaje
+                    <select id="plumage-select">
+                        <option value="chimera">Chimera</option>
+                        <option value="choco">Choco</option>
+                        <option value="frutilla">Frutilla</option>
+                        <option value="menta">Menta</option>
+                        <option value="vainilla">Vainilla</option>
+                    </select>
+                </label>
+
+                <label>Fleco
+                    <select id="fleco-select">
+                        <option value="cejas">Cejas</option>
+                        <option value="firulete">Firulete</option>
+                        <option value="fleco">Fleco</option>
+                        <option value="sonrojao">Sonrojao</option>
+                    </select>
+                </label>
+
+                <label>Personalidad
+                    <select id="personality-select">
+                        <option value="chimera">Chimera</option>
+                        <option value="diva">Diva</option>
+                        <option value="flojo">Flojo</option>
+                        <option value="forro">Forro</option>
+                        <option value="sensible">Sensible</option>
+                        <option value="serio">Serio</option>
+                        <option value="silly">Silly</option>
+                    </select>
+                </label>
+
+                <label>Pico
+                    <select id="beak-select">
+                        <option value="enorme">Enorme</option>
+                        <option value="largo">Largo</option>
+                        <option value="medio">Medio</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <p class="hint">
+                El plumaje, el fleco, la personalidad y el pico se pueden combinar libremente.
+            </p>
+        </section>
+
+    </main>
+
+    <script type="module" src="js/kiwi-creator.js"></script>
+</body>
+</html>
