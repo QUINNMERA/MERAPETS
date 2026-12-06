@@ -63,27 +63,30 @@ body {
     pointer-events: none;
 }
 
-#bunny-base {
-    z-index: 5;
-}
-
+/* Capas del conejo */
 #bunny-color {
     z-index: 1;
 }
 
 #bunny-color-lineart {
+    z-index: 2;
+}
+
+#bunny-base {
     z-index: 3;
 }
 
 #bunny-ears {
-    z-index: 6;
-}a
-
-#bunny-ears-lineart {
-    z-index: 7;
+    z-index: 4;
 }
 
+#bunny-ears-lineart {
+    z-index: 5;
+}
+
+/* Ojos y expresiones siempre por encima */
 #bunny-personality {
+    z-index: 10;
     transform: translateY(-3%);
 }
 
