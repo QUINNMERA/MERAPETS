@@ -23,23 +23,22 @@ const layers = {
     personality: document.getElementById("kiwi-personality"),
     beak: document.getElementById("kiwi-beak")
 };
-
 const assets = {
     plumage: {
-        chimera: "base/Plumaje/chimera.png",
-        choco: "base/Plumaje/choco.png",
-        frutilla: "base/Plumaje/frutilla.png",
-        menta: "base/Plumaje/menta.png",
-        vainilla: "base/Plumaje/vainilla.png"
+        chimera: "Plumaje/chimera.png",
+        choco: "Plumaje/choco.png",
+        frutilla: "Plumaje/frutilla.png",
+        menta: "Plumaje/menta.png",
+        vainilla: "Plumaje/vainilla.png"
     },
 
     base: "base/Capa 5.png",
 
     fleco: {
-        cejas: "base/Fleco/cejas.png",
-        firulete: "base/Fleco/firulete.png",
-        fleco: "base/Fleco/fleco.png",
-        sonrojao: "base/Fleco/sonrojao.png"
+        cejas: "Fleco/cejas.png",
+        firulete: "Fleco/firulete.png",
+        fleco: "Fleco/fleco.png",
+        sonrojao: "Fleco/sonrojao.png"
     },
 
     personality: {
