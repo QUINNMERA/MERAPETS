@@ -103,3 +103,47 @@ body {
     text-align: center;
     z-index: 10;
 }
+
+
+/* MENÚ DE MASCOTAS */
+
+#pet-menu {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 12px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #0002;
+
+    font-family: Arial, sans-serif;
+}
+
+#pet-menu label {
+    color: #315d36;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#pet-selector {
+    min-width: 150px;
+    padding: 9px;
+    border: 1px solid #b8d8ad;
+    border-radius: 8px;
+
+    background: #f5fff1;
+    color: #315d36;
+
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#pet-selector:focus {
+    outline: 2px solid #78b96b;
+}

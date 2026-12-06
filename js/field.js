@@ -1,20 +1,24 @@
+
 import { supabase } from "./supabase.js";
 
 // ELEMENTOS
 const pet = document.getElementById("pet");
 const petName = document.getElementById("pet-name");
+const message = document.getElementById("field-message");
+const selector = document.getElementById("pet-selector");
 
 const bodyImage = document.getElementById("pet-body");
 const personalityImage = document.getElementById("pet-personality");
 const mouthImage = document.getElementById("pet-mouth");
 const extraImage = document.getElementById("pet-extra");
-
-const message = document.getElementById("field-message");
+const lineartImage = document.getElementById("pet-lineart");
 
 const basePath = "assets/pets/flan/";
 
-// CARGAR MASCOTA
-async function loadPet() {
+let playerPets = [];
+
+// CARGAR MASCOTAS DEL JUGADOR
+async function loadPets() {
     try {
         const { data: { user }, error: userError } =
             await supabase.auth.getUser();
@@ -24,52 +28,92 @@ async function loadPet() {
             return;
         }
 
-        const { data: flan, error } = await supabase
+        const { data: pets, error } = await supabase
             .from("pets")
             .select("id, name, species, personality, appearance")
-            .eq("owner_id", user.id)
-            .eq("species", "flan")
-            .maybeSingle();
+            .eq("owner_id", user.id);
 
         if (error) throw error;
 
-        if (!flan) {
+        playerPets = pets || [];
+
+        if (playerPets.length === 0) {
             window.location.replace("flan-creator.html");
             return;
         }
 
-        // NOMBRE
-        petName.textContent = flan.name || "Mi Flan";
+        // LLENAR SELECTOR
+        selector.innerHTML = "";
 
-        // APARIENCIA
-        const appearance = flan.appearance || {};
+        playerPets.forEach((petData) => {
+            const option = document.createElement("option");
 
-        bodyImage.src =
-            basePath + "mainbody/sabor/" + appearance.flavor;
+            option.value = petData.id;
+            option.textContent =
+                petData.name || "Mascota sin nombre";
 
-        personalityImage.src =
-            basePath + "mainbody/personalidad/" +
-            flan.personality + ".png";
+            selector.appendChild(option);
+        });
 
-        mouthImage.src =
-            basePath + "mainbody/boca/" + appearance.mouth;
+        // MOSTRAR PRIMERA MASCOTA
+        displayPet(playerPets[0]);
 
-        extraImage.src =
-            basePath + "extra/" + appearance.extra;
+        // CAMBIAR MASCOTA
+        selector.addEventListener("change", () => {
+            const selectedPet = playerPets.find(
+                p => p.id === selector.value
+            );
 
-        // LINEART
-        document.getElementById("pet-lineart").src =
-            basePath + "mainbody/base.png";
+            if (selectedPet) {
+                displayPet(selectedPet);
+            }
+        });
 
         message.textContent = "";
 
         startMovement();
 
     } catch (error) {
-        console.error("Error cargando mascota:", error);
+        console.error("Error cargando mascotas:", error);
         message.textContent =
-            "No se pudo cargar tu mascota: " + error.message;
+            "No se pudieron cargar tus mascotas: " + error.message;
     }
+}
+
+// MOSTRAR MASCOTA
+function displayPet(flan) {
+
+    // Por ahora solamente tenemos configurado el aspecto del Flan.
+    if (flan.species !== "flan") {
+        message.textContent =
+            "Esta especie todavía no está disponible en la pradera.";
+
+        pet.style.display = "none";
+        return;
+    }
+
+    pet.style.display = "block";
+    message.textContent = "";
+
+    petName.textContent = flan.name || "Mi Flan";
+
+    const appearance = flan.appearance || {};
+
+    bodyImage.src =
+        basePath + "mainbody/sabor/" + appearance.flavor;
+
+    personalityImage.src =
+        basePath + "mainbody/personalidad/" +
+        flan.personality + ".png";
+
+    mouthImage.src =
+        basePath + "mainbody/boca/" + appearance.mouth;
+
+    extraImage.src =
+        basePath + "extra/" + appearance.extra;
+
+    lineartImage.src =
+        basePath + "mainbody/base.png";
 }
 
 // MOVIMIENTO
@@ -79,6 +123,11 @@ function startMovement() {
     let currentPosition = 0;
 
     function movePet() {
+        if (pet.style.display === "none") {
+            setTimeout(movePet, 6500);
+            return;
+        }
+
         const field = document.getElementById("field");
 
         const availableSpace =
@@ -89,14 +138,12 @@ function startMovement() {
 
         const currentLeft = pet.offsetLeft;
 
-        // Orientación según la dirección
         if (nextLeft < currentLeft) {
             pet.style.transform = "scaleX(-1)";
         } else if (nextLeft > currentLeft) {
             pet.style.transform = "scaleX(1)";
         }
 
-        // Mover el Flan
         pet.style.left = nextLeft + "px";
 
         currentPosition++;
@@ -105,13 +152,11 @@ function startMovement() {
             currentPosition = 0;
         }
 
-        // Esperar antes del siguiente movimiento
         setTimeout(movePet, 6500);
     }
 
-    // Primera pausa antes de moverse
     setTimeout(movePet, 5000);
 }
 
 // INICIAR
-loadPet();
+loadPets();
