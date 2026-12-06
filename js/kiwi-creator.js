@@ -4,6 +4,7 @@ import { supabase } from "./supabase.js";
 console.log("MeraPets: Kiwi Maker cargado");
 
 const assetRoot = "assets/pets/Kiwi/";
+
 const saveButton = document.getElementById("save-kiwi");
 const randomButton = document.getElementById("random-button");
 const nameInput = document.getElementById("kiwi-name");
@@ -23,6 +24,8 @@ const layers = {
     personality: document.getElementById("kiwi-personality"),
     beak: document.getElementById("kiwi-beak")
 };
+
+// Rutas de los recursos
 const assets = {
     plumage: {
         chimera: "base/Plumaje/chimera.png",
@@ -61,30 +64,59 @@ const assets = {
 let isSaving = false;
 let isBetaTester = false;
 
+// Construye la ruta completa de cada imagen
 function assetPath(path) {
-    return assetRoot + path.split("/").map(encodeURIComponent).join("/");
+    return assetRoot + path
+        .split("/")
+        .map(encodeURIComponent)
+        .join("/");
 }
 
+// Coloca una imagen en su capa correspondiente
 function setLayer(image, path) {
-    if (!image) return;
+    if (!image || !path) return;
 
     image.onerror = () => {
         console.error("No se encontró el recurso:", path);
         image.style.display = "none";
     };
 
-    image.style.display = "block";
+    image.onload = () => {
+        image.style.display = "block";
+    };
+
     image.src = assetPath(path);
 }
 
+// Actualiza la apariencia del Kiwi
 function updateKiwi() {
-    setLayer(layers.plumage, assets.plumage[controls.plumage.value]);
-    setLayer(layers.base, assets.base);
-    setLayer(layers.fleco, assets.fleco[controls.fleco.value]);
-    setLayer(layers.personality, assets.personality[controls.personality.value]);
-    setLayer(layers.beak, assets.beak[controls.beak.value]);
+    setLayer(
+        layers.plumage,
+        assets.plumage[controls.plumage.value]
+    );
+
+    setLayer(
+        layers.base,
+        assets.base
+    );
+
+    setLayer(
+        layers.fleco,
+        assets.fleco[controls.fleco.value]
+    );
+
+    setLayer(
+        layers.personality,
+        assets.personality[controls.personality.value]
+    );
+
+    setLayer(
+        layers.beak,
+        assets.beak[controls.beak.value]
+    );
 }
 
+// Guarda la apariencia seleccionada
 function getAppearance() {
     return {
         plumage: controls.plumage.value,
@@ -95,6 +127,7 @@ function getAppearance() {
     };
 }
 
+// Selecciona una opción aleatoria
 function randomizeSelect(select) {
     if (!select || select.disabled) return;
 
@@ -103,18 +136,25 @@ function randomizeSelect(select) {
 
     if (!options.length) return;
 
-    select.value = options[Math.floor(Math.random() * options.length)].value;
+    select.value = options[
+        Math.floor(Math.random() * options.length)
+    ].value;
 }
 
+// Aleatoriza todas las características
 function randomizeKiwi() {
     Object.values(controls).forEach(randomizeSelect);
     updateKiwi();
 }
 
+// Detecta cambios en los selectores
 Object.values(controls).forEach(control => {
-    control.addEventListener("change", updateKiwi);
+    if (control) {
+        control.addEventListener("change", updateKiwi);
+    }
 });
 
+// Comprueba si el usuario tiene acceso beta
 async function checkBetaAccess() {
     const {
         data: { user },
@@ -155,6 +195,7 @@ async function checkBetaAccess() {
     return true;
 }
 
+// Guarda el Kiwi en Supabase
 async function saveKiwi() {
     if (isSaving) return;
 
@@ -171,6 +212,7 @@ async function saveKiwi() {
     isSaving = true;
     saveButton.disabled = true;
     randomButton.disabled = true;
+
     saveMessage.textContent = "Guardando tu Kiwi...";
 
     try {
@@ -191,7 +233,9 @@ async function saveKiwi() {
         if (profileError) throw profileError;
 
         if (!profile?.is_beta_tester) {
-            throw new Error("El Kiwi Maker está reservado para beta testers.");
+            throw new Error(
+                "El Kiwi Maker está reservado para beta testers."
+            );
         }
 
         const now = new Date().toISOString();
@@ -233,9 +277,11 @@ async function saveKiwi() {
     }
 }
 
+// Eventos de los botones
 randomButton.addEventListener("click", randomizeKiwi);
 saveButton.addEventListener("click", saveKiwi);
 
+// Inicialización del creador
 async function initialize() {
     try {
         saveButton.disabled = true;
