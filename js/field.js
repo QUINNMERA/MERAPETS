@@ -229,7 +229,7 @@ function createPetNode(data, index) {
         y: startY,
         targetX: startX,
         targetY: startY,
-        speed: 18 + Math.random() * 18,
+        speed: 5 + Math.random() * 5,
         pauseUntil: performance.now() + Math.random() * 2500,
         direction: 1
     });

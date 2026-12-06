@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,18 +9,89 @@
 </head>
 <body>
     <main id="field">
-        <h1 id="field-title">Mi pradera</h1>
 
-        <div id="pet-menu">
-            <label for="pet-selector">Mis mascotas</label>
-                <select id="pet-selector" multiple>
-                <option value="">Cargando mascotas...</option>
-            </select>
-            <small>Elegí qué mascotas querés ver en la pradera. Podés seleccionar varias.</small>
-        </div>
+        <!-- MITAD SUPERIOR: INTERFAZ -->
+        <section id="top-panel">
 
-        <p id="field-message">Cargando tus mascotas...</p>
-            <div id="pets-container" aria-label="Pradera con tus mascotas"></div>
+            <header class="field-header">
+                <h1 id="field-title">Mi pradera</h1>
+                <span class="field-subtitle">¡Un lugar para tus mascotas!</span>
+            </header>
+
+            <div class="dashboard">
+
+                <!-- MENÚ DE MASCOTAS -->
+                <section class="panel pet-menu-panel">
+                    <h2>Mis mascotas</h2>
+
+                    <select id="pet-selector" multiple>
+                        <option value="">Cargando mascotas...</option>
+                    </select>
+
+                    <small>
+                        Elegí qué mascotas querés ver en la pradera.
+                    </small>
+                </section>
+
+                <!-- TIENDA -->
+                <section class="panel shop-panel">
+                    <h2>Tiendita de comida</h2>
+
+                    <div class="placeholder">
+                        <span class="placeholder-icon">🍎</span>
+                        <strong>¡Próximamente!</strong>
+                        <span>La tienda está en construcción.</span>
+                        <small>Error 404</small>
+                    </div>
+                </section>
+
+                <!-- ESTADÍSTICAS -->
+                <section class="panel stats-panel">
+                    <h2>Estado de las mascotas</h2>
+
+                    <div class="stats-placeholder">
+                        <div class="stat">
+                            <span>🍗</span>
+                            <div>
+                                <strong>Hambre</strong>
+                                <small>404</small>
+                            </div>
+                        </div>
+
+                        <div class="stat">
+                            <span>💗</span>
+                            <div>
+                                <strong>Felicidad</strong>
+                                <small>404</small>
+                            </div>
+                        </div>
+
+                        <div class="stat">
+                            <span>⚡</span>
+                            <div>
+                                <strong>Energía</strong>
+                                <small>404</small>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <p id="field-message">Cargando tus mascotas...</p>
+
+        </section>
+
+        <!-- MITAD INFERIOR: PRADERA -->
+        <section id="pets-container"
+            aria-label="Pradera con tus mascotas">
+
+            <div class="grass-decoration decoration-one">✿</div>
+            <div class="grass-decoration decoration-two">✿</div>
+            <div class="grass-decoration decoration-three">✿</div>
+
+        </section>
+
     </main>
 
     <script type="module" src="js/field.js"></script>

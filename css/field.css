@@ -1,146 +1,109 @@
+
 * {
     box-sizing: border-box;
 }
 
+html,
 body {
+    width: 100%;
+    height: 100%;
     margin: 0;
     overflow: hidden;
     font-family: Arial, sans-serif;
+}
+
+body {
     background: #8bcf75;
 }
 
 #field {
     position: relative;
-    width: 100vw;
-    height: 100vh;
-    min-height: 400px;
-    overflow: hidden;
-    background: #8bcf75;
-}
-
-/* Nombre del lugar */
-
-#field-title {
-    position: absolute;
-    top: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #315d36;
-    font-size: 24px;
-    z-index: 10;
-}
-
-/* Mascota */
-
-#pet {
-    position: absolute;
-    bottom: 12%;
-    left: 8%;
-    width: clamp(110px, 18vw, 180px);
-    aspect-ratio: 1 / 1;
-    cursor: pointer;
-    transition: left 1.5s linear;
-    z-index: 2;
-    transform: scaleX(1);
-    transition: left 1.5s linear, transform 0.2s ease;
-}
-
-
-#pet img {
-    position: absolute;
-    inset: 0;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: none;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
 }
 
-#pet-body {
-    z-index: 1;
-}
+/* =========================
+   MITAD SUPERIOR
+========================= */
 
-#pet-personality {
-    z-index: 2;
-}
-
-#pet-mouth {
-    z-index: 3;
-}
-
-#pet-extra {
+#top-panel {
+    position: absolute;
+    inset: 0 0 50% 0;
+    height: 50%;
+    padding: clamp(10px, 2vw, 24px);
+    background: #f5f1e8;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
     z-index: 5;
 }
 
-#pet-lineart {
-    z-index: 1;
+/* TÍTULO */
+
+.field-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
 }
 
-/* Nombre de la mascota */
-
-#pet-name {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-top: 5px;
-    white-space: nowrap;
-    padding: 5px 12px;
-    border-radius: 12px;
-    background: white;
-    color: #444;
-    font-size: 14px;
-    box-shadow: 0 2px 5px #0002;
-}
-
-/* Mensajes */
-
-#field-message {
-    position: absolute;
-    top: 80px;
-    left: 50%;
-    transform: translateX(-50%);
+#field-title {
+    margin: 0;
     color: #315d36;
-    text-align: center;
-    z-index: 10;
+    font-size: clamp(20px, 3vw, 30px);
 }
 
+.field-subtitle {
+    color: #78906e;
+    font-size: clamp(11px, 1.5vw, 14px);
+}
 
-/* MENÚ DE MASCOTAS */
+/* PANELES */
 
-#pet-menu {
-    position: absolute;
-    top: 25px;
-    left: 25px;
-    z-index: 20;
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+}
 
+.panel {
+    min-width: 0;
+    padding: 12px;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 3px 9px #00000012;
+    overflow: hidden;
+}
+
+.panel h2 {
+    margin: 0 0 10px;
+    color: #456b46;
+    font-size: clamp(13px, 1.6vw, 17px);
+}
+
+/* SELECTOR DE MASCOTAS */
+
+.pet-menu-panel {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-
-    padding: 12px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px #0002;
-
-    font-family: Arial, sans-serif;
-}
-
-#pet-menu label {
-    color: #315d36;
-    font-size: 13px;
-    font-weight: bold;
 }
 
 #pet-selector {
-    min-width: 150px;
-    padding: 9px;
+    width: 100%;
+    min-height: 65px;
+    flex: 1;
+    padding: 7px;
     border: 1px solid #b8d8ad;
     border-radius: 8px;
-
     background: #f5fff1;
     color: #315d36;
-
-    font-size: 14px;
+    font-size: 13px;
     cursor: pointer;
 }
 
@@ -148,24 +111,126 @@ body {
     outline: 2px solid #78b96b;
 }
 
-
-/* Pradera con varias mascotas y movimiento libre */
-#field {
-    position: relative;
-    min-height: 100vh;
-    overflow: hidden;
+.pet-menu-panel small {
+    margin-top: 6px;
+    color: #84917d;
+    font-size: 10px;
 }
+
+/* TIENDA */
+
+.placeholder {
+    height: calc(100% - 25px);
+    min-height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 10px;
+    background: #fff8e9;
+    color: #927b54;
+    text-align: center;
+    font-size: 12px;
+}
+
+.placeholder-icon {
+    font-size: 25px;
+}
+
+.placeholder small {
+    color: #c39b78;
+    font-size: 10px;
+}
+
+/* ESTADÍSTICAS */
+
+.stats-placeholder {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.stat {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 4px;
+    border-radius: 10px;
+    background: #f4f8ef;
+    text-align: center;
+}
+
+.stat > span {
+    font-size: 22px;
+}
+
+.stat strong {
+    display: block;
+    color: #547454;
+    font-size: 11px;
+}
+
+.stat small {
+    color: #a1aa97;
+    font-size: 10px;
+}
+
+/* MENSAJES */
+
+#field-message {
+    margin: 0;
+    min-height: 15px;
+    color: #78906e;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* =========================
+   MITAD INFERIOR: PRADERA
+========================= */
 
 #pets-container {
     position: absolute;
-    inset: 145px 0 0;
+    inset: 50% 0 0 0;
     overflow: hidden;
+    background: #8bcf75;
     pointer-events: none;
 }
 
+/* DECORACIÓN DEL SUELO */
+
+.grass-decoration {
+    position: absolute;
+    color: #d5ed9d;
+    font-size: 23px;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.decoration-one {
+    left: 12%;
+    bottom: 15%;
+}
+
+.decoration-two {
+    right: 18%;
+    top: 20%;
+}
+
+.decoration-three {
+    left: 48%;
+    bottom: 12%;
+}
+
+/* MASCOTAS */
+
 .field-pet {
     position: absolute;
-    width: clamp(110px, 16vw, 190px);
+    width: clamp(90px, 13vw, 165px);
     aspect-ratio: 1 / 1;
     display: block;
     transform: scaleX(var(--facing, 1));
@@ -194,8 +259,13 @@ body {
     bottom: -1.35em;
     transform: translateX(-50%) scaleX(var(--facing, 1));
     white-space: nowrap;
-    font-size: 0.9rem;
+    padding: 4px 9px;
+    border-radius: 10px;
+    background: white;
+    color: #444;
+    font-size: 0.8rem;
     text-align: center;
+    box-shadow: 0 2px 5px #0002;
     z-index: 20;
 }
 
@@ -207,27 +277,85 @@ body {
     font-size: 4rem;
 }
 
-#pet-menu {
-    position: relative;
-    z-index: 30;
-}
+/* =========================
+   TABLETS Y CELULARES
+========================= */
 
-#pet-selector {
-    min-width: 180px;
-    min-height: 90px;
-}
+@media (max-width: 700px) {
 
-#field-message {
-    position: relative;
-    z-index: 30;
-}
+    #top-panel {
+        padding: 10px;
+        gap: 8px;
+    }
 
-@media (max-width: 600px) {
-    #pets-container {
-        inset-block-start: 160px;
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 7px;
+    }
+
+    .pet-menu-panel {
+        grid-row: span 2;
+    }
+
+    .stats-panel {
+        grid-column: 2;
+    }
+
+    .panel {
+        padding: 8px;
+        border-radius: 10px;
+    }
+
+    .panel h2 {
+        margin-bottom: 6px;
+        font-size: 12px;
+    }
+
+    #pet-selector {
+        font-size: 11px;
+    }
+
+    .stats-placeholder {
+        gap: 3px;
+    }
+
+    .stat {
+        padding: 5px 2px;
+    }
+
+    .stat > span {
+        font-size: 17px;
+    }
+
+    .stat strong {
+        font-size: 9px;
+    }
+
+    .placeholder {
+        font-size: 10px;
     }
 
     .field-pet {
-        width: clamp(90px, 28vw, 135px);
+        width: clamp(80px, 23vw, 125px);
+    }
+}
+
+@media (max-width: 380px) {
+
+    .field-subtitle {
+        display: none;
+    }
+
+    #top-panel {
+        padding: 7px;
+    }
+
+    .dashboard {
+        gap: 5px;
+    }
+
+    .panel {
+        padding: 6px;
     }
 }
