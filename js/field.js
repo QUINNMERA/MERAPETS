@@ -86,8 +86,21 @@ function startMovement() {
 
         const nextPosition = positions[currentPosition];
 
+        const currentLeft = parseFloat(pet.style.left) || pet.offsetLeft;
+const nextLeft = availableSpace * nextPosition;
+
+// Si va hacia la izquierda, mira hacia la izquierda.
+// Si va hacia la derecha, mira hacia la derecha.
+if (nextLeft < currentLeft) {
+    pet.style.transform = "scaleX(-1)";
+} else if (nextLeft > currentLeft) {
+    pet.style.transform = "scaleX(1)";
+}
+
+pet.style.left = nextLeft + "px";
         pet.style.left =
             (availableSpace * nextPosition) + "px";
+            
 
         currentPosition++;
 
