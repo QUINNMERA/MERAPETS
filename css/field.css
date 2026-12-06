@@ -147,3 +147,87 @@ body {
 #pet-selector:focus {
     outline: 2px solid #78b96b;
 }
+
+
+/* Pradera con varias mascotas y movimiento libre */
+#field {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#pets-container {
+    position: absolute;
+    inset: 145px 0 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.field-pet {
+    position: absolute;
+    width: clamp(110px, 16vw, 190px);
+    aspect-ratio: 1 / 1;
+    display: block;
+    transform: scaleX(var(--facing, 1));
+    transform-origin: center;
+    pointer-events: auto;
+    will-change: left, top;
+}
+
+.field-pet-art {
+    position: absolute;
+    inset: 0;
+}
+
+.pet-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.field-pet-name {
+    position: absolute;
+    left: 50%;
+    bottom: -1.35em;
+    transform: translateX(-50%) scaleX(var(--facing, 1));
+    white-space: nowrap;
+    font-size: 0.9rem;
+    text-align: center;
+    z-index: 20;
+}
+
+.field-pet-unknown {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    font-size: 4rem;
+}
+
+#pet-menu {
+    position: relative;
+    z-index: 30;
+}
+
+#pet-selector {
+    min-width: 180px;
+    min-height: 90px;
+}
+
+#field-message {
+    position: relative;
+    z-index: 30;
+}
+
+@media (max-width: 600px) {
+    #pets-container {
+        inset-block-start: 160px;
+    }
+
+    .field-pet {
+        width: clamp(90px, 28vw, 135px);
+    }
+}

@@ -1,82 +1,348 @@
 
 import { supabase } from "./supabase.js";
 
-// ELEMENTOS
-const pet = document.getElementById("pet");
-const petName = document.getElementById("pet-name");
-const message = document.getElementById("field-message");
+const field = document.getElementById("field");
+const container = document.getElementById("pets-container");
 const selector = document.getElementById("pet-selector");
-
-const bodyImage = document.getElementById("pet-body");
-const personalityImage = document.getElementById("pet-personality");
-const mouthImage = document.getElementById("pet-mouth");
-const extraImage = document.getElementById("pet-extra");
-const lineartImage = document.getElementById("pet-lineart");
-
-const basePath = "assets/pets/flan/";
+const message = document.getElementById("field-message");
 
 let playerPets = [];
+const petNodes = new Map();
+const movers = new Map();
+let animationFrame = null;
+let lastFrame = 0;
 
-// EVITAR CARGAS INFINITAS
 function withTimeout(promise, description) {
     return Promise.race([
         promise,
         new Promise((_, reject) => {
-            setTimeout(() => {
-                reject(new Error(
-                    "Tiempo agotado al " + description +
-                    ". Revisá tu conexión con Supabase."
-                ));
-            }, 15000);
+            setTimeout(() => reject(new Error(
+                `Tiempo agotado al ${description}. Revisá tu conexión con Supabase.`
+            )), 15000);
         })
     ]);
 }
 
-// MOSTRAR ERROR
 function showError(error) {
     console.error("Error en MeraPets:", error);
-
-    message.textContent = "No se pudieron cargar las mascotas: " +
-        error.message;
-
-    selector.innerHTML = "";
-
-    const option = document.createElement("option");
-    option.textContent = "Error al cargar";
-    selector.appendChild(option);
+    message.textContent = "No se pudieron cargar las mascotas: " + error.message;
+    selector.innerHTML = '<option value="">Error al cargar</option>';
 }
 
-// CARGAR MASCOTAS
+function cleanFile(value) {
+    if (!value) return "";
+    return String(value).endsWith(".png") ? String(value) : `${value}.png`;
+}
+
+function asset(path) {
+    return path.split("/").map((part, index) =>
+        index === 0 ? part : encodeURIComponent(part)
+    ).join("/");
+}
+
+function makeLayer(className, src, alt = "") {
+    if (!src) return null;
+
+    const img = document.createElement("img");
+    img.className = `pet-layer ${className}`;
+    img.src = asset(src);
+    img.alt = alt;
+    img.draggable = false;
+
+    img.onerror = () => {
+        console.warn("No se encontró una capa de mascota:", img.src);
+        img.remove();
+    };
+
+    return img;
+}
+
+function addLayer(root, className, src, alt) {
+    const img = makeLayer(className, src, alt);
+    if (img) root.appendChild(img);
+}
+
+// FLAN
+function renderFlan(root, data) {
+    const a = data.appearance || {};
+    const base = "assets/pets/flan/";
+
+    addLayer(root, "flan-body",
+        `${base}mainbody/sabor/${cleanFile(a.flavor)}`);
+
+    addLayer(root, "flan-personality",
+        `${base}mainbody/personalidad/${cleanFile(data.personality)}`);
+
+    addLayer(root, "flan-mouth",
+        `${base}mainbody/boca/${cleanFile(a.mouth)}`);
+
+    addLayer(root, "flan-extra",
+        a.extra ? `${base}extra/${cleanFile(a.extra)}` : "");
+
+    addLayer(root, "flan-lineart",
+        `${base}mainbody/base.png`);
+}
+
+// COCODRILO
+function renderCrocodile(root, data) {
+    const a = data.appearance || {};
+    const base = "assets/pets/cocodrilo/";
+
+    const colorFiles = {
+        verde: "verde (PD).png",
+        albino: "albino.png",
+        melanismo: "Melanismo.png",
+        satan: "satan.png"
+    };
+
+    const colorKey = String(a.color || "").toLowerCase();
+    const colorFile = colorFiles[colorKey] || cleanFile(a.color);
+
+    const pattern = a.pattern || {};
+    const patternFolder = pattern.folder || "";
+    const patternFile = pattern.file || "";
+
+    const eyes = cleanFile(data.personality || a.personality);
+    const teeth = cleanFile(a.teeth);
+    const extra = cleanFile(a.extra);
+
+    addLayer(root, "croc-body",
+        `${base}base/cuerpo.png`);
+
+    addLayer(root, "croc-color",
+        `${base}color/${colorFile}`);
+
+    if (patternFolder && patternFile) {
+        addLayer(root, "croc-pattern",
+            `${base}color/${patternFolder}/${cleanFile(patternFile)}`);
+    }
+
+    addLayer(root, "croc-eyes",
+        `${base}base/Ojos/${eyes}`);
+
+    addLayer(root, "croc-teeth",
+        a.teeth ? `${base}base/diente/${teeth}` : "");
+
+    addLayer(root, "croc-extra",
+        a.extra ? `${base}base/extra/${extra}` : "");
+}
+
+// CONEJO
+function renderBunny(root, data) {
+    const a = data.appearance || {};
+    const base = "assets/pets/bnuy/";
+    const color = String(a.color || "");
+    const ears = a.ears || {};
+
+    addLayer(root, "bunny-base", `${base}base.png`);
+
+    const bodyLayers = {
+        blanco: ["colores/blanco.png"],
+        mononejo: ["colores/mononejo.png"],
+        negro: ["colores/negro.png"],
+        male: [
+            "colores/male/Capa 1.png",
+            "colores/male/Capa 2.png"
+        ],
+        jirai: [
+            "colores/jirai/Capa 3.png",
+            "colores/jirai/Capa 4.png"
+        ],
+        caramelo: ["colores/caramelo/Capa 5.png"],
+        "caramelo-blanco": ["colores/caramelo/Capa 6.png"],
+        kanna: [
+            "colores/kanna/Capa 7.png",
+            "colores/kanna/Capa 8.png"
+        ]
+    };
+
+    const selectedBodyLayers = bodyLayers[color] || [];
+
+    selectedBodyLayers.forEach((path, index) => {
+        addLayer(
+            root,
+            index === 1 ? "bunny-color-lineart" : "bunny-color",
+            `${base}${path}`
+        );
+    });
+
+    addLayer(root, "bunny-personality",
+        `${base}personalidades/${cleanFile(data.personality)}`);
+
+    // Las rutas de las orejas vienen guardadas desde Bunny Maker.
+    if (ears.color_asset) {
+        addLayer(root, "bunny-ears",
+            `${base}${ears.color_asset}`);
+    }
+
+    if (ears.lineart_asset) {
+        addLayer(root, "bunny-ears-lineart",
+            `${base}${ears.lineart_asset}`);
+    }
+}
+
+// CREAR MASCOTA EN LA PRADERA
+function createPetNode(data, index) {
+    const node = document.createElement("div");
+
+    node.className = `field-pet field-pet-${data.species || "unknown"}`;
+    node.dataset.petId = data.id;
+    node.setAttribute("role", "img");
+    node.setAttribute("aria-label", data.name || "Mascota");
+
+    const art = document.createElement("div");
+    art.className = "field-pet-art";
+    node.appendChild(art);
+
+    if (data.species === "flan") {
+        renderFlan(art, data);
+    } else if (data.species === "crocodile") {
+        renderCrocodile(art, data);
+    } else if (data.species === "bunny") {
+        renderBunny(art, data);
+    } else {
+        const unknown = document.createElement("span");
+        unknown.className = "field-pet-unknown";
+        unknown.textContent = "🐾";
+        art.appendChild(unknown);
+    }
+
+    const name = document.createElement("span");
+    name.className = "field-pet-name";
+    name.textContent = data.name || "Mascota sin nombre";
+    node.appendChild(name);
+
+    container.appendChild(node);
+
+    const maxX = Math.max(0, container.clientWidth - node.offsetWidth);
+    const maxY = Math.max(0, container.clientHeight - node.offsetHeight);
+
+    const startX = Math.random() * maxX;
+    const startY = Math.random() * maxY;
+
+    node.style.left = `${startX}px`;
+    node.style.top = `${startY}px`;
+
+    movers.set(data.id, {
+        node,
+        x: startX,
+        y: startY,
+        targetX: startX,
+        targetY: startY,
+        speed: 18 + Math.random() * 18,
+        pauseUntil: performance.now() + Math.random() * 2500,
+        direction: 1
+    });
+
+    return node;
+}
+
+// ELEGIR NUEVO DESTINO
+function chooseTarget(mover, now) {
+    const maxX = Math.max(0, container.clientWidth - mover.node.offsetWidth);
+    const maxY = Math.max(0, container.clientHeight - mover.node.offsetHeight);
+
+    mover.targetX = Math.random() * maxX;
+    mover.targetY = Math.random() * maxY;
+    mover.pauseUntil = now + 900 + Math.random() * 2200;
+}
+
+// MOVIMIENTO DIAGONAL
+function animate(now) {
+    if (!lastFrame) lastFrame = now;
+
+    const delta = Math.min((now - lastFrame) / 1000, 0.05);
+    lastFrame = now;
+
+    for (const mover of movers.values()) {
+        if (now < mover.pauseUntil) continue;
+
+        const dx = mover.targetX - mover.x;
+        const dy = mover.targetY - mover.y;
+        const distance = Math.hypot(dx, dy);
+
+        if (distance < 3) {
+            mover.x = mover.targetX;
+            mover.y = mover.targetY;
+
+            mover.node.style.left = `${mover.x}px`;
+            mover.node.style.top = `${mover.y}px`;
+
+            chooseTarget(mover, now);
+            continue;
+        }
+
+        const step = Math.min(
+            distance,
+            mover.speed * 60 * delta
+        );
+
+        mover.x += (dx / distance) * step;
+        mover.y += (dy / distance) * step;
+
+        if (Math.abs(dx) > 1) {
+            mover.direction = dx < 0 ? -1 : 1;
+        }
+
+        mover.node.style.left = `${mover.x}px`;
+        mover.node.style.top = `${mover.y}px`;
+        mover.node.style.setProperty("--facing", mover.direction);
+    }
+
+    animationFrame = requestAnimationFrame(animate);
+}
+
+// MOSTRAR U OCULTAR MASCOTAS
+function refreshVisiblePets() {
+    const selectedIds = new Set(
+        Array.from(selector.selectedOptions).map(option => option.value)
+    );
+
+    for (const [id, node] of petNodes) {
+        const visible = selectedIds.has(id);
+        node.style.display = visible ? "block" : "none";
+
+        if (visible) {
+            const mover = movers.get(id);
+
+            if (mover) {
+                const maxX = Math.max(0, container.clientWidth - node.offsetWidth);
+                const maxY = Math.max(0, container.clientHeight - node.offsetHeight);
+
+                mover.x = Math.min(mover.x, maxX);
+                mover.y = Math.min(mover.y, maxY);
+
+                mover.targetX = Math.random() * maxX;
+                mover.targetY = Math.random() * maxY;
+                mover.pauseUntil = performance.now() + 500;
+            }
+        }
+    }
+
+    message.textContent = selectedIds.size
+        ? ""
+        : "Seleccioná una o más mascotas para verlas en la pradera.";
+}
+
+// CARGAR MASCOTAS DESDE SUPABASE
 async function loadPets() {
     try {
-        console.log("MeraPets: iniciando carga...");
-
         message.textContent = "Conectando con Supabase...";
-        selector.innerHTML =
-            '<option value="">Conectando...</option>';
+        selector.innerHTML = '<option value="">Cargando...</option>';
 
-        // COMPROBAR USUARIO
-        console.log("MeraPets: comprobando sesión...");
-
-        const { data, error: userError } = await withTimeout(
+        const { data: sessionData, error: sessionError } = await withTimeout(
             supabase.auth.getUser(),
             "comprobar la sesión"
         );
 
-        if (userError) throw userError;
+        if (sessionError) throw sessionError;
 
-        const user = data.user;
+        const user = sessionData.user;
 
         if (!user) {
             window.location.replace("index.html");
             return;
         }
-
-        console.log("MeraPets: usuario encontrado:", user.id);
-
-        // BUSCAR MASCOTAS
-        message.textContent = "Buscando tus mascotas...";
-        console.log("MeraPets: consultando mascotas...");
 
         const { data: pets, error } = await withTimeout(
             supabase
@@ -90,128 +356,54 @@ async function loadPets() {
 
         playerPets = pets || [];
 
-        console.log("MeraPets: mascotas encontradas:", playerPets);
-
-        if (playerPets.length === 0) {
+        if (!playerPets.length) {
             window.location.replace("flan-creator.html");
             return;
         }
 
-        // LLENAR MENÚ
         selector.innerHTML = "";
 
-        playerPets.forEach((petData) => {
+        playerPets.forEach((petData, index) => {
             const option = document.createElement("option");
 
             option.value = petData.id;
-            option.textContent =
-                petData.name || "Mascota sin nombre";
+            option.textContent = petData.name || `Mascota ${index + 1}`;
+            option.selected = true;
 
             selector.appendChild(option);
+            petNodes.set(petData.id, createPetNode(petData, index));
         });
 
-        // MOSTRAR PRIMERA MASCOTA
-        selector.value = playerPets[0].id;
-        displayPet(playerPets[0]);
+        selector.addEventListener("change", refreshVisiblePets);
+        refreshVisiblePets();
 
-        // CAMBIAR MASCOTA
-        selector.addEventListener("change", () => {
-            const selectedPet = playerPets.find(
-                p => p.id === selector.value
-            );
+        if (animationFrame) {
+            cancelAnimationFrame(animationFrame);
+        }
 
-            if (selectedPet) {
-                displayPet(selectedPet);
-            }
-        });
+        lastFrame = 0;
+        animationFrame = requestAnimationFrame(animate);
 
-        message.textContent = "";
-
-        startMovement();
-
-        console.log("MeraPets: pradera cargada correctamente.");
+        console.log("MeraPets: pradera cargada:", playerPets);
 
     } catch (error) {
         showError(error);
     }
 }
 
-// MOSTRAR MASCOTA
-function displayPet(flan) {
+// AJUSTAR POSICIONES SI CAMBIA EL TAMAÑO DE PANTALLA
+window.addEventListener("resize", () => {
+    for (const mover of movers.values()) {
+        const maxX = Math.max(0, container.clientWidth - mover.node.offsetWidth);
+        const maxY = Math.max(0, container.clientHeight - mover.node.offsetHeight);
 
-    if (flan.species !== "flan") {
-        message.textContent =
-            "Esta especie todavía no está disponible en la pradera.";
+        mover.x = Math.min(mover.x, maxX);
+        mover.y = Math.min(mover.y, maxY);
 
-        pet.style.display = "none";
-        return;
+        mover.targetX = Math.random() * maxX;
+        mover.targetY = Math.random() * maxY;
     }
-
-    pet.style.display = "block";
-    message.textContent = "";
-
-    petName.textContent = flan.name || "Mi Flan";
-
-    const appearance = flan.appearance || {};
-
-    bodyImage.src =
-        basePath + "mainbody/sabor/" + appearance.flavor;
-
-    personalityImage.src =
-        basePath + "mainbody/personalidad/" +
-        flan.personality + ".png";
-
-    mouthImage.src =
-        basePath + "mainbody/boca/" + appearance.mouth;
-
-    extraImage.src =
-        basePath + "extra/" + appearance.extra;
-
-    lineartImage.src =
-        basePath + "mainbody/base.png";
-}
-
-// MOVIMIENTO
-function startMovement() {
-    const positions = [0.08, 0.36, 0.68, 0.42, 0.08];
-
-    let currentPosition = 0;
-
-    function movePet() {
-        if (pet.style.display === "none") {
-            setTimeout(movePet, 6500);
-            return;
-        }
-
-        const field = document.getElementById("field");
-
-        const availableSpace =
-            Math.max(0, field.clientWidth - pet.offsetWidth);
-
-        const nextPosition = positions[currentPosition];
-        const nextLeft = availableSpace * nextPosition;
-
-        const currentLeft = pet.offsetLeft;
-
-        if (nextLeft < currentLeft) {
-            pet.style.transform = "scaleX(-1)";
-        } else if (nextLeft > currentLeft) {
-            pet.style.transform = "scaleX(1)";
-        }
-
-        pet.style.left = nextLeft + "px";
-
-        currentPosition++;
-
-        if (currentPosition >= positions.length) {
-            currentPosition = 0;
-        }
-
-        setTimeout(movePet, 6500);
-    }
-
-    setTimeout(movePet, 5000);
-}
+});
 
 // INICIAR
 loadPets();

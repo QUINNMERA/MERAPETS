@@ -7,32 +7,21 @@
     <link rel="stylesheet" href="css/field.css">
 </head>
 <body>
-
     <main id="field">
-
         <h1 id="field-title">Mi pradera</h1>
 
         <div id="pet-menu">
             <label for="pet-selector">Mis mascotas</label>
-            <select id="pet-selector">
+            <select id="pet-selector" multiple aria-label="Tus mascotas">
                 <option value="">Cargando mascotas...</option>
             </select>
+            <small>Elegí qué mascotas querés ver en la pradera. Podés seleccionar varias.</small>
         </div>
 
-        <p id="field-message">Cargando tu mascota...</p>
-
-        <div id="pet">
-            <img id="pet-body" alt="">
-            <img id="pet-personality" alt="">
-            <img id="pet-mouth" alt="">
-            <img id="pet-extra" alt="">
-            <img id="pet-lineart" alt="">
-            <span id="pet-name">Mi Flan</span>
-        </div>
-
+        <p id="field-message">Cargando tus mascotas...</p>
+        <div id="pets-container" aria-label="Pradera con tus mascotas"></div>
     </main>
 
     <script type="module" src="js/field.js"></script>
-
 </body>
 </html>
