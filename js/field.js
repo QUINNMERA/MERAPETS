@@ -259,6 +259,9 @@ function createPetNode(data, index) {
     const node = document.createElement("div");
 
     node.className = `field-pet field-pet-${data.species || "unknown"}`;
+    node.addEventListener("pointerdown", () => {
+    console.log("POINTERDOWN DETECTADO:", data.name);
+});
     node.dataset.petId = data.id;
     node.setAttribute("role", "img");
     node.setAttribute("aria-label", data.name || "Mascota");
@@ -288,15 +291,13 @@ function createPetNode(data, index) {
     node.appendChild(name);
     node.style.cursor = "pointer";
 
-node.addEventListener("click", () => {
+node.addEventListener("click", (event) => {
+    event.stopPropagation();
+
     console.log("Mascota seleccionada:", data.name, data.id);
 
-    window.location.href =
-        `pet.html?id=${encodeURIComponent(data.id)}`;
-});
-    node.addEventListener("click", () => {
     zoomToPet(node, data.id);
-    });
+});
 
     container.appendChild(node);
 
