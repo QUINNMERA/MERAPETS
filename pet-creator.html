@@ -64,9 +64,13 @@
         }
 
         .creator-panel h2 {
-            margin-top: 0;
+            margin-top: 25px;
             font-family: 'Fredoka', sans-serif;
             color: #a66c9d;
+        }
+
+        .creator-panel > h2:first-child {
+            margin-top: 0;
         }
 
         .species-options {
@@ -126,15 +130,12 @@
             opacity: 0.7;
         }
 
-        #personality-container {
-            margin-top: 25px;
-        }
-
         #personality-container[hidden] {
             display: none;
         }
 
-        #new-pet-personality {
+        #new-pet-personality,
+        #new-pet-name {
             display: block;
             width: 100%;
             margin-top: 10px;
@@ -145,10 +146,20 @@
             color: #765d78;
             font-family: 'Nunito', sans-serif;
             font-size: 15px;
+            outline: none;
+        }
+
+        #new-pet-personality:focus,
+        #new-pet-name:focus {
+            border-color: #bd83d5;
+        }
+
+        #name-container[hidden] {
+            display: none;
         }
 
         .creator-note {
-            margin-top: 20px;
+            margin-top: 25px;
             padding: 13px;
             border-radius: 12px;
             background: #fff3f9;
@@ -223,6 +234,7 @@
 
         <section class="creator-panel">
 
+            <!-- PASO 1: ESPECIE -->
             <h2>1. Elegí una especie</h2>
 
             <p>
@@ -233,6 +245,7 @@
                 <p>Cargando mascotas disponibles...</p>
             </div>
 
+            <!-- PASO 2: PERSONALIDAD -->
             <div id="personality-container" hidden>
 
                 <h2>2. Elegí su personalidad</h2>
@@ -246,6 +259,29 @@
                         Primero elegí una especie
                     </option>
                 </select>
+
+            </div>
+
+            <!-- PASO 3: NOMBRE -->
+            <div id="name-container" hidden>
+
+                <h2>3. ¡Ponéle un nombre!</h2>
+
+                <p>
+                    ¿Cómo se va a llamar tu nuevo amiguito?
+                </p>
+
+                <input
+                    type="text"
+                    id="new-pet-name"
+                    placeholder="Ej: Wachín, Copito, Pepito..."
+                    maxlength="20"
+                    autocomplete="off"
+                >
+
+                <small>
+                    Máximo 20 caracteres.
+                </small>
 
             </div>
 

@@ -7,6 +7,8 @@ const personalityContainer = document.getElementById("personality-container");
 const personalitySelect = document.getElementById("new-pet-personality");
 const continueButton = document.getElementById("continue-pet-creation");
 const creationMessage = document.getElementById("creation-message");
+const nameContainer = document.getElementById("name-container");
+const nameInput = document.getElementById("new-pet-name");
 
 let selectedSpecies = null;
 let selectedPersonality = null;
@@ -64,6 +66,8 @@ function renderSpecies() {
 
         card.addEventListener("click", () => {
             selectSpecies(species, card);
+                 nameContainer.hidden = false;
+                 nameInput.value = "";
         });
 
         speciesContainer.appendChild(card);
@@ -113,22 +117,33 @@ function selectSpecies(species, selectedCard) {
 }
 
 // CAMBIAR PERSONALIDAD
-personalitySelect.addEventListener("change", () => {
+function updateContinueButton() {
     selectedPersonality = personalitySelect.value;
 
     continueButton.disabled =
-        !selectedSpecies || !selectedPersonality;
-});
+        !selectedSpecies ||
+        !selectedPersonality ||
+        !nameInput.value.trim();
+}
+
+personalitySelect.addEventListener("change", updateContinueButton);
+nameInput.addEventListener("input", updateContinueButton);
 
 // CONTINUAR
 continueButton.addEventListener("click", () => {
+    const petName = nameInput.value.trim();
+
     if (!selectedSpecies || !selectedPersonality) return;
 
-    // Por ahora guardamos la selección temporalmente.
-    // El siguiente paso será generar la apariencia aleatoria
-    // y guardar la mascota en Supabase.
+    if (!petName) {
+        creationMessage.textContent =
+            "¡Tu mascota necesita un nombre!";
+        nameInput.focus();
+        return;
+    }
 
     const selection = {
+        name: petName,
         species: selectedSpecies.id,
         personality: selectedPersonality
     };
@@ -136,9 +151,8 @@ continueButton.addEventListener("click", () => {
     console.log("Selección de mascota:", selection);
 
     creationMessage.textContent =
-        `¡Elegiste un ${selectedSpecies.name}! Personalidad: ${selectedPersonality}.`;
+        `¡${petName} está listo para encontrar su hogar!`;
 
-    // Dejamos los datos disponibles para el siguiente paso.
     window.dispatchEvent(
         new CustomEvent("pet-selection-ready", {
             detail: selection
