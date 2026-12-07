@@ -314,11 +314,18 @@ async function savePet() {
         creationMessage.textContent = "Guardando a " + petName + "...";
 
         // Insertar en Supabase
-        const { error: insertError } = await supabase
-            .from("pets")
-            .insert(newPet);
+        console.log("Proyecto Supabase:", supabase.supabaseUrl);
+console.log("Intentando guardar mascota:", newPet);
 
-        if (insertError) throw insertError;
+const { data: savedPet, error: insertError } = await supabase
+    .from("pets")
+    .insert(newPet)
+    .select("id, owner_id, name, species")
+    .single();
+
+if (insertError) throw insertError;
+
+console.log("¡Mascota guardada! Fila recibida:", savedPet);
 
         console.log("Mascota creada:", newPet);
 
