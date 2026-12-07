@@ -5,10 +5,10 @@ import { PET_SPECIES } from "./pet-species.js";
 const speciesContainer = document.getElementById("species-options");
 const personalityContainer = document.getElementById("personality-container");
 const personalitySelect = document.getElementById("new-pet-personality");
-const continueButton = document.getElementById("continue-pet-creation");
-const creationMessage = document.getElementById("creation-message");
 const nameContainer = document.getElementById("name-container");
 const nameInput = document.getElementById("new-pet-name");
+const continueButton = document.getElementById("continue-pet-creation");
+const creationMessage = document.getElementById("creation-message");
 
 let selectedSpecies = null;
 let selectedPersonality = null;
@@ -66,8 +66,6 @@ function renderSpecies() {
 
         card.addEventListener("click", () => {
             selectSpecies(species, card);
-                 nameContainer.hidden = false;
-                 nameInput.value = "";
         });
 
         speciesContainer.appendChild(card);
@@ -79,12 +77,14 @@ function selectSpecies(species, selectedCard) {
     selectedSpecies = species;
     selectedPersonality = null;
 
+    // Marcar tarjeta seleccionada
     document.querySelectorAll(".species-card").forEach(card => {
         card.classList.remove("selected");
     });
 
     selectedCard.classList.add("selected");
 
+    // Reiniciar personalidad
     personalitySelect.innerHTML = "";
 
     species.personalities.forEach(personality => {
@@ -96,48 +96,69 @@ function selectSpecies(species, selectedCard) {
         personalitySelect.appendChild(option);
     });
 
+    // Mostrar campos
     personalityContainer.hidden = false;
+    nameContainer.hidden = false;
 
+    // Reiniciar nombre al cambiar de especie
+    nameInput.value = "";
+
+    // Comprobar si tiene personalidades disponibles
     if (species.personalities.length === 0) {
         personalitySelect.innerHTML =
             '<option value="">Personalidades próximamente</option>';
 
+        selectedPersonality = null;
         continueButton.disabled = true;
+
         creationMessage.textContent =
             "Esta especie todavía no tiene personalidades configuradas.";
 
         return;
     }
 
+    // Seleccionar primera personalidad
     personalitySelect.selectedIndex = 0;
     selectedPersonality = personalitySelect.value;
 
-    continueButton.disabled = false;
     creationMessage.textContent = "";
+
+    updateContinueButton();
 }
 
-// CAMBIAR PERSONALIDAD
+// ACTUALIZAR BOTÓN
 function updateContinueButton() {
     selectedPersonality = personalitySelect.value;
+
+    const hasName = nameInput.value.trim().length > 0;
 
     continueButton.disabled =
         !selectedSpecies ||
         !selectedPersonality ||
-        !nameInput.value.trim();
+        !hasName;
 }
 
+// ESCUCHAR CAMBIOS
 personalitySelect.addEventListener("change", updateContinueButton);
+
 nameInput.addEventListener("input", updateContinueButton);
 
 // CONTINUAR
 continueButton.addEventListener("click", () => {
     const petName = nameInput.value.trim();
 
-    if (!selectedSpecies || !selectedPersonality) return;
+    if (!selectedSpecies) {
+        creationMessage.textContent = "¡Primero elegí una especie!";
+        return;
+    }
+
+    if (!selectedPersonality) {
+        creationMessage.textContent = "¡Elegí una personalidad!";
+        return;
+    }
 
     if (!petName) {
-        creationMessage.textContent =
-            "¡Tu mascota necesita un nombre!";
+        creationMessage.textContent = "¡Tu mascota necesita un nombre!";
         nameInput.focus();
         return;
     }
