@@ -4,36 +4,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>MeraPets | Mi pradera</title>
-<link rel="stylesheet" href="css/field.css?v=3">
+
+    <link rel="stylesheet" href="css/field.css?v=3">
 </head>
+
 <body>
     <main id="field">
 
         <!-- MITAD SUPERIOR: INTERFAZ -->
         <section id="top-panel">
 
+            <!-- ENCABEZADO -->
             <header class="field-header">
                 <h1 id="field-title">Mi pradera</h1>
-                <span class="field-subtitle">¡Un lugar para tus mascotas!</span>
+                <span class="field-subtitle">
+                    ¡Un lugar para tus mascotas!
+                </span>
             </header>
-<section class="adoption-banner">
-    <div class="adoption-banner-text">
-        <span class="adoption-eyebrow">¡Tu familia puede crecer!</span>
-        <h2>¿Adoptamos una mascota?</h2>
-        <p>Hay un nuevo amiguito esperando conocerte.</p>
 
-        <a href="pet-creator.html" class="adoption-button">
-            ¡Conocer mascotas!
-        </a>
-    </div>
+            <!-- BANNER DE ADOPCIÓN -->
+            <section class="adoption-banner">
 
-    <div class="adoption-banner-decoration">
-        🐰 🐤 🐾
-    </div>
-</section>
+                <div class="adoption-banner-text">
+                    <span class="adoption-eyebrow">
+                        ¡Tu familia puede crecer!
+                    </span>
+
+                    <h2>¿Adoptamos una mascota?</h2>
+
+                    <p>
+                        Hay un nuevo amiguito esperando conocerte.
+                    </p>
+
+                    <a href="pet-creator.html" class="adoption-button">
+                        ¡Conocer mascotas!
+                    </a>
+                </div>
+
+                <div class="adoption-banner-decoration">
+                    🐰 🐤 🐾
+                </div>
+
+            </section>
+
+            <!-- DASHBOARD -->
             <div class="dashboard">
-
 
                 <!-- MENÚ DE MASCOTAS -->
                 <section class="panel pet-menu-panel">
@@ -65,6 +82,7 @@
                     <h2>Estado de las mascotas</h2>
 
                     <div class="stats-placeholder">
+
                         <div class="stat">
                             <span>🍗</span>
                             <div>
@@ -88,18 +106,24 @@
                                 <small>404</small>
                             </div>
                         </div>
+
                     </div>
                 </section>
-</section>
+
             </div>
 
-            <p id="field-message">Cargando tus mascotas...</p>
+            <!-- MENSAJES DEL JUEGO -->
+            <p id="field-message">
+                Cargando tus mascotas...
+            </p>
 
         </section>
 
         <!-- MITAD INFERIOR: PRADERA -->
-        <section id="pets-container"
-            aria-label="Pradera con tus mascotas">
+        <section
+            id="pets-container"
+            aria-label="Pradera con tus mascotas"
+        >
 
             <div class="grass-decoration decoration-one">✿</div>
             <div class="grass-decoration decoration-two">✿</div>
@@ -109,6 +133,8 @@
 
     </main>
 
+    <!-- JAVASCRIPT -->
     <script type="module" src="js/field.js"></script>
+
 </body>
 </html>
