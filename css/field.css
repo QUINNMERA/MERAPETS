@@ -359,3 +359,35 @@ body {
         padding: 6px;
     }
 }
+
+
+/* ANIMACIÓN DE ENTRADA A LA FICHA */
+
+.pet-zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #8bcf75;
+    overflow: hidden;
+}
+
+.pet-zoom-clone {
+    position: fixed;
+    z-index: 100000;
+    pointer-events: none;
+    transform-origin: center;
+    transition:
+        left 700ms cubic-bezier(.2,.8,.2,1),
+        top 700ms cubic-bezier(.2,.8,.2,1),
+        width 700ms cubic-bezier(.2,.8,.2,1),
+        height 700ms cubic-bezier(.2,.8,.2,1);
+}
+
+.pet-zoom-clone.zooming {
+    filter: drop-shadow(0 10px 15px #0002);
+}
+
+.field-pet {
+    cursor: pointer;
+}
+

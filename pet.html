@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MeraPets | Mi mascota</title>
+
+    <link rel="stylesheet" href="css/pet.css">
+</head>
+
+<body>
+
+    <main class="pet-page">
+
+        <header class="pet-header">
+            <a href="field.html" class="back-button">← Volver a la pradera</a>
+            <span>MeraPets</span>
+        </header>
+
+        <section class="pet-profile">
+
+            <div class="pet-art-container">
+                <div id="pet-art"></div>
+            </div>
+
+            <h1 id="pet-name">Cargando...</h1>
+            <p id="pet-species"></p>
+            <p id="pet-personality"></p>
+
+            <section class="needs-panel">
+                <h2>Necesidades</h2>
+
+                <div class="need">
+                    <label>🍗 Hambre</label>
+                    <span id="hunger-value">100</span>
+                    <div class="progress">
+                        <div id="hunger-bar"></div>
+                    </div>
+                </div>
+
+                <div class="need">
+                    <label>⚡ Energía</label>
+                    <span id="energy-value">100</span>
+                    <div class="progress">
+                        <div id="energy-bar"></div>
+                    </div>
+                </div>
+
+                <div class="need">
+                    <label>💗 Felicidad</label>
+                    <span id="happiness-value">100</span>
+                    <div class="progress">
+                        <div id="happiness-bar"></div>
+                    </div>
+                </div>
+
+                <div class="need">
+                    <label>🧼 Higiene</label>
+                    <span id="hygiene-value">100</span>
+                    <div class="progress">
+                        <div id="hygiene-bar"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dialogue-panel">
+                <h2>Hablar con tu mascota</h2>
+
+                <div id="pet-dialogue">
+                    ¡Hola!
+                </div>
+
+                <button id="talk-button">
+                    Hablar
+                </button>
+            </section>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/pet.js"></script>
+
+</body>
+</html>

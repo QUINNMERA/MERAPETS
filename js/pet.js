@@ -1,0 +1,258 @@
+
+import { supabase } from "./supabase.js";
+import { getDialogue } from "./comportamientos/dialogos.js";
+
+const params = new URLSearchParams(window.location.search);
+const petId = params.get("id");
+
+const art = document.getElementById("pet-art");
+const nameElement = document.getElementById("pet-name");
+const speciesElement = document.getElementById("pet-species");
+const personalityElement = document.getElementById("pet-personality");
+const dialogueElement = document.getElementById("pet-dialogue");
+const talkButton = document.getElementById("talk-button");
+
+let currentPet = null;
+
+function cleanFile(value) {
+    if (!value) return "";
+    return String(value).endsWith(".png") ? String(value) : `${value}.png`;
+}
+
+function addLayer(path, className) {
+    if (!path) return;
+
+    const image = document.createElement("img");
+    image.className = `pet-layer ${className}`;
+    image.src = path.split("/").map((part, index) =>
+        index === 0 ? part : encodeURIComponent(part)
+    ).join("/");
+
+    image.onerror = () => image.remove();
+
+    art.appendChild(image);
+}
+
+function renderPet(pet) {
+    const a = pet.appearance || {};
+
+    art.innerHTML = "";
+
+    if (pet.species === "kiwi") {
+        const base = "assets/pets/Kiwi/";
+
+        addLayer(`${base}base/Plumaje/${cleanFile(a.plumage)}`, "plumage");
+        addLayer(`${base}${a.base_asset || "base/Capa 5.png"}`, "base");
+        addLayer(`${base}base/fleco/${cleanFile(a.fleco)}`, "fleco");
+        addLayer(`${base}Personalidad/${cleanFile(a.personality || pet.personality)}`, "personality");
+        addLayer(`${base}pico/${cleanFile(a.beak)}`, "beak");
+    }
+
+    else if (pet.species === "bunny") {
+        const base = "assets/pets/bnuy/";
+        const ears = a.ears || {};
+
+        addLayer(`${base}base.png`, "bunny-base");
+
+        const bodyLayers = {
+            blanco: ["colores/blanco.png"],
+            mononejo: ["colores/mononejo.png"],
+            negro: ["colores/negro.png"],
+            male: ["colores/male/Capa 1.png", "colores/male/Capa 2.png"],
+            jirai: ["colores/jirai/Capa 3.png", "colores/jirai/Capa 4.png"],
+            caramelo: ["colores/caramelo/Capa 5.png"],
+            "caramelo-blanco": ["colores/caramelo/Capa 6.png"],
+            kanna: ["colores/kanna/Capa 7.png", "colores/kanna/Capa 8.png"]
+        };
+
+        (bodyLayers[a.color] || []).forEach((path, i) => {
+            addLayer(`${base}${path}`, `bunny-color-${i}`);
+        });
+
+        addLayer(`${base}personalidades/${cleanFile(pet.personality)}`, "bunny-personality");
+
+        if (ears.color_asset) addLayer(`${base}${ears.color_asset}`, "bunny-ears");
+        if (ears.lineart_asset) addLayer(`${base}${ears.lineart_asset}`, "bunny-ears-lineart");
+    }
+
+    else if (pet.species === "flan") {
+        const base = "assets/pets/flan/";
+
+        addLayer(`${base}mainbody/sabor/${cleanFile(a.flavor)}`, "flan-body");
+        addLayer(`${base}mainbody/personalidad/${cleanFile(pet.personality)}`, "flan-personality");
+        addLayer(`${base}mainbody/boca/${cleanFile(a.mouth)}`, "flan-mouth");
+
+        if (a.extra) addLayer(`${base}extra/${cleanFile(a.extra)}`, "flan-extra");
+
+        addLayer(`${base}mainbody/base.png`, "flan-lineart");
+    }
+
+    else if (pet.species === "crocodile") {
+        const base = "assets/pets/cocodrilo/";
+        const colorFiles = {
+            verde: "verde (PD).png",
+            albino: "albino.png",
+            melanismo: "Melanismo.png",
+            satan: "satan.png"
+        };
+
+        const colorKey = String(a.color || "").toLowerCase();
+        const colorFile = colorFiles[colorKey] || cleanFile(a.color);
+
+        addLayer(`${base}base/cuerpo.png`, "croc-body");
+        addLayer(`${base}color/${colorFile}`, "croc-color");
+
+        if (a.pattern?.folder && a.pattern?.file) {
+            addLayer(`${base}color/${a.pattern.folder}/${cleanFile(a.pattern.file)}`, "croc-pattern");
+        }
+
+        addLayer(`${base}base/Ojos/${cleanFile(pet.personality || a.personality)}`, "croc-eyes");
+
+        if (a.teeth) addLayer(`${base}base/diente/${cleanFile(a.teeth)}`, "croc-teeth");
+        if (a.extra) addLayer(`${base}base/extra/${cleanFile(a.extra)}`, "croc-extra");
+    }
+}
+
+function normalizeNeeds(needs = {}) {
+    return {
+        hunger: Number(needs.hunger ?? 100),
+        energy: Number(needs.energy ?? 100),
+        happiness: Number(needs.happiness ?? needs.satisfaction ?? 100),
+        hygiene: Number(needs.hygiene ?? 100)
+    };
+}
+
+async function updateNeeds(pet) {
+    const now = Date.now();
+    const lastUpdate = new Date(pet.last_updated || pet.created_at).getTime();
+
+    const elapsedHours = Math.floor(
+        Math.max(0, now - lastUpdate) / 3600000
+    );
+
+    const needs = normalizeNeeds(pet.needs);
+
+    if (elapsedHours > 0) {
+        const decrease = elapsedHours * 25;
+
+        needs.hunger = Math.max(0, needs.hunger - decrease);
+        needs.energy = Math.max(0, needs.energy - decrease);
+        needs.happiness = Math.max(0, needs.happiness - decrease);
+        needs.hygiene = Math.max(0, needs.hygiene - decrease);
+
+        const updatedLastTime = new Date(
+            lastUpdate + elapsedHours * 3600000
+        ).toISOString();
+
+        const { error } = await supabase
+            .from("pets")
+            .update({
+                needs: {
+                    ...needs,
+                    satisfaction: needs.happiness
+                },
+                last_updated: updatedLastTime
+            })
+            .eq("id", pet.id);
+
+        if (error) throw error;
+
+        pet.last_updated = updatedLastTime;
+    } else {
+        // Completa las necesidades nuevas de mascotas antiguas.
+        const original = pet.needs || {};
+
+        if (
+            original.energy === undefined ||
+            original.happiness === undefined ||
+            original.hygiene === undefined
+        ) {
+            const { error } = await supabase
+                .from("pets")
+                .update({
+                    needs: {
+                        ...needs,
+                        satisfaction: needs.happiness
+                    }
+                })
+                .eq("id", pet.id);
+
+            if (error) throw error;
+        }
+    }
+
+    pet.needs = needs;
+    return needs;
+}
+
+function displayNeeds(needs) {
+    const labels = ["hunger", "energy", "happiness", "hygiene"];
+
+    labels.forEach(key => {
+        const value = Math.max(0, Math.min(100, needs[key]));
+
+        document.getElementById(`${key}-value`).textContent = value;
+        document.getElementById(`${key}-bar`).style.width = `${value}%`;
+    });
+}
+
+function showDialogue() {
+    if (!currentPet) return;
+
+    dialogueElement.textContent = getDialogue(
+        currentPet.species,
+        currentPet.personality,
+        currentPet.needs
+    );
+}
+
+async function loadPet() {
+    try {
+        if (!petId) {
+            throw new Error("No se proporcionó el ID de la mascota.");
+        }
+
+        const { data: { user }, error: authError } =
+            await supabase.auth.getUser();
+
+        if (authError) throw authError;
+        if (!user) {
+            window.location.replace("index.html");
+            return;
+        }
+
+        const { data: pet, error } = await supabase
+            .from("pets")
+            .select("*")
+            .eq("id", petId)
+            .eq("owner_id", user.id)
+            .single();
+
+        if (error) throw error;
+
+        currentPet = pet;
+
+        const needs = await updateNeeds(pet);
+        currentPet.needs = needs;
+
+        nameElement.textContent = pet.name || "Mascota sin nombre";
+        speciesElement.textContent = pet.species;
+        personalityElement.textContent =
+            `Personalidad: ${pet.personality || "Desconocida"}`;
+
+        document.title = `MeraPets | ${pet.name}`;
+
+        renderPet(pet);
+        displayNeeds(needs);
+        showDialogue();
+
+    } catch (error) {
+        console.error("Error cargando mascota:", error);
+        nameElement.textContent = "No se pudo cargar la mascota";
+        dialogueElement.textContent = error.message;
+    }
+}
+
+talkButton.addEventListener("click", showDialogue);
+
+loadPet();
