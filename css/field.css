@@ -464,3 +464,77 @@ body {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+.adoption-banner {
+    width: 100%;
+    min-height: 150px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 25px 35px;
+    margin-bottom: 20px;
+
+    background: #fff0f8;
+    border: 2px solid #f2d4e8;
+    border-radius: 20px;
+}
+
+.adoption-banner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.adoption-eyebrow {
+    color: #b875a5;
+    font-size: 12px;
+}
+
+.adoption-banner h2 {
+    margin: 0;
+    color: #885b83;
+}
+
+.adoption-banner p {
+    margin: 0;
+    color: #967b91;
+}
+
+.adoption-button {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 8px;
+    padding: 10px 18px;
+
+    background: #d99bc9;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.adoption-button:hover {
+    background: #c47db4;
+    transform: translateY(-2px);
+}
+
+.adoption-banner-decoration {
+    font-size: 45px;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .adoption-banner {
+        padding: 20px;
+    }
+
+    .adoption-banner-decoration {
+        font-size: 28px;
+    }
+}
