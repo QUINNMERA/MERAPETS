@@ -20,6 +20,32 @@
 
             <div class="dashboard">
 
+                <section class="panel pet-creation-panel">
+    <h2>🐾 ¡Ampliá tu familia!</h2>
+
+    <p>Elegí qué mascota querés recibir.</p>
+
+    <div id="species-options" class="species-options">
+        <p>Cargando mascotas disponibles...</p>
+    </div>
+
+    <div id="personality-container" hidden>
+        <label for="new-pet-personality">
+            Elegí su personalidad
+        </label>
+
+        <select id="new-pet-personality">
+            <option value="">Primero elegí una especie</option>
+        </select>
+    </div>
+
+    <p id="creation-message" aria-live="polite"></p>
+
+    <button id="continue-pet-creation" disabled>
+        ¡Elegir esta mascota!
+    </button>
+</section>
+
                 <!-- MENÚ DE MASCOTAS -->
                 <section class="panel pet-menu-panel">
                     <h2>Mis mascotas</h2>
@@ -95,5 +121,6 @@
     </main>
 
     <script type="module" src="js/field.js"></script>
+    <script type="module" src="js/pet-selection.js"></script>
 </body>
 </html>
