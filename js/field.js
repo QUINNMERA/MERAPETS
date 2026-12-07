@@ -217,6 +217,43 @@ function renderKiwi(root, data) {
         `${base}pico/${beak}`);
 }
 
+
+function zoomToPet(node, petId) {
+    const rect = node.getBoundingClientRect();
+    const clone = node.cloneNode(true);
+
+    const overlay = document.createElement("div");
+    overlay.className = "pet-zoom-overlay";
+
+    clone.classList.add("pet-zoom-clone");
+
+    clone.style.left = `${rect.left}px`;
+    clone.style.top = `${rect.top}px`;
+    clone.style.width = `${rect.width}px`;
+    clone.style.height = `${rect.height}px`;
+
+    overlay.appendChild(clone);
+    document.body.appendChild(overlay);
+
+    node.style.visibility = "hidden";
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            clone.classList.add("zooming");
+
+            clone.style.left = `${(window.innerWidth - Math.min(window.innerWidth * 0.85, 500)) / 2}px`;
+            clone.style.top = `${(window.innerHeight - Math.min(window.innerWidth * 0.85, 500)) / 2}px`;
+            clone.style.width = `${Math.min(window.innerWidth * 0.85, 500)}px`;
+            clone.style.height = `${Math.min(window.innerWidth * 0.85, 500)}px`;
+        });
+    });
+
+    setTimeout(() => {
+        window.location.href =
+            `pet.html?id=${encodeURIComponent(petId)}`;
+    }, 750);
+}
+
 // CREAR MASCOTA EN LA PRADERA
 function createPetNode(data, index) {
     const node = document.createElement("div");
@@ -249,6 +286,17 @@ function createPetNode(data, index) {
     name.className = "field-pet-name";
     name.textContent = data.name || "Mascota sin nombre";
     node.appendChild(name);
+    node.style.cursor = "pointer";
+
+node.addEventListener("click", () => {
+    console.log("Mascota seleccionada:", data.name, data.id);
+
+    window.location.href =
+        `pet.html?id=${encodeURIComponent(data.id)}`;
+});
+    node.addEventListener("click", () => {
+    zoomToPet(node, data.id);
+    });
 
     container.appendChild(node);
 
@@ -443,5 +491,8 @@ window.addEventListener("resize", () => {
     }
 });
 
+
 // INICIAR
 loadPets();
+
+

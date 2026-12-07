@@ -388,6 +388,12 @@ body {
 }
 
 .field-pet {
+    pointer-events: auto !important;
     cursor: pointer;
+    z-index: 10;
 }
 
+.field-pet-art,
+.field-pet-name {
+    pointer-events: none;
+}
