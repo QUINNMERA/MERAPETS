@@ -233,19 +233,34 @@ async function loadPet() {
 
         currentPet = pet;
 
-        const needs = await updateNeeds(pet);
-        currentPet.needs = needs;
+// Mostramos los datos inmediatamente.
+nameElement.textContent = pet.name || "Mascota sin nombre";
+speciesElement.textContent = pet.species;
+personalityElement.textContent =
+    `Personalidad: ${pet.personality || "Desconocida"}`;
 
-        nameElement.textContent = pet.name || "Mascota sin nombre";
-        speciesElement.textContent = pet.species;
-        personalityElement.textContent =
-            `Personalidad: ${pet.personality || "Desconocida"}`;
+document.title = `MeraPets | ${pet.name}`;
 
-        document.title = `MeraPets | ${pet.name}`;
+renderPet(pet);
 
-        renderPet(pet);
-        displayNeeds(needs);
-        showDialogue();
+// Mostramos las necesidades aunque falle su actualización.
+let needs = normalizeNeeds(pet.needs);
+
+currentPet.needs = needs;
+displayNeeds(needs);
+showDialogue();
+
+// Actualizamos las necesidades por separado.
+try {
+    needs = await updateNeeds(pet);
+
+    currentPet.needs = needs;
+    displayNeeds(needs);
+    showDialogue();
+
+} catch (error) {
+    console.error("Error actualizando necesidades:", error);
+}
 
     } catch (error) {
         console.error("Error cargando mascota:", error);
