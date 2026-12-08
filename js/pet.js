@@ -279,6 +279,66 @@ async function loadPet() {
 }
 
 talkButton.addEventListener("click", showDialogue);
+// ALIMENTAR MASCOTA
+let feeding = false;
 
+async function handleFeed(event) {
+    if (!currentPet || feeding) return;
+
+    feeding = true;
+
+    try {
+        const effects = event.detail.effects;
+        const needs = { ...currentPet.needs };
+
+        // Aplicar efectos de la comida
+        for (const stat of ["hunger", "energy", "happiness", "hygiene"]) {
+            const increase = Number(effects[stat] || 0);
+
+            needs[stat] = Math.min(
+                100,
+                Math.max(0, needs[stat] + increase)
+            );
+        }
+
+        // Guardar en Supabase
+        const { error } = await supabase
+            .from("pets")
+            .update({
+                needs: {
+                    ...needs,
+                    satisfaction: needs.happiness
+                },
+                last_updated: new Date().toISOString()
+            })
+            .eq("id", currentPet.id);
+
+        if (error) throw error;
+
+        // Actualizar mascota en pantalla
+        currentPet.needs = needs;
+
+        displayNeeds(needs);
+        showDialogue();
+
+        console.log(
+            `${event.detail.foodName} servido a ${currentPet.name}!`,
+            needs
+        );
+
+    } catch (error) {
+        console.error("Error al alimentar mascota:", error);
+        alert("No se pudo alimentar a la mascota. Intentá nuevamente.");
+    } finally {
+        feeding = false;
+    }
+}
+
+// Escuchar eventos de comida
+document.addEventListener("merapets:feed", handleFeed);
+
+talkButton.addEventListener("click", showDialogue);
+
+loadPet();
 loadPet();
 
