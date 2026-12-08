@@ -1,4 +1,4 @@
-
+//MOVER CONST FOOD DESPUÈS A OTRO ARCHIVO W
 const foods = {
     pancho: {
         name: "Pancho",
