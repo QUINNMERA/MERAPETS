@@ -209,6 +209,8 @@ function showDialogue() {
 }
 
 async function loadPet() {
+     console.log("INICIANDO LOAD PET");
+
     try {
         if (!petId) {
             throw new Error("No se proporcionó el ID de la mascota.");
@@ -273,9 +275,4 @@ try {
 talkButton.addEventListener("click", showDialogue);
 
 loadPet();
-async function loadPet() {
-    console.log("INICIANDO LOAD PET");
-    try {
-        if (!petId) {
-            throw new Error("No se proporcionó el ID de la mascota.");
-        }
+
