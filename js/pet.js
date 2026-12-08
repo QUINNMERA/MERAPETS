@@ -209,7 +209,8 @@ function showDialogue() {
 }
 
 async function loadPet() {
-     console.log("INICIANDO LOAD PET");
+    console.log("INICIANDO LOAD PET");
+    console.log("ID recibido:", petId);
 
     try {
         if (!petId) {
@@ -220,10 +221,13 @@ async function loadPet() {
             await supabase.auth.getUser();
 
         if (authError) throw authError;
+
         if (!user) {
             window.location.replace("index.html");
             return;
         }
+
+        console.log("Usuario obtenido:", user.id);
 
         const { data: pet, error } = await supabase
             .from("pets")
@@ -234,36 +238,38 @@ async function loadPet() {
 
         if (error) throw error;
 
+        console.log("Mascota obtenida:", pet);
+
         currentPet = pet;
 
-// Mostramos los datos inmediatamente.
-nameElement.textContent = pet.name || "Mascota sin nombre";
-speciesElement.textContent = pet.species;
-personalityElement.textContent =
-    `Personalidad: ${pet.personality || "Desconocida"}`;
+        // Datos principales
+        nameElement.textContent = pet.name || "Mascota sin nombre";
+        speciesElement.textContent = pet.species;
+        personalityElement.textContent =
+            `Personalidad: ${pet.personality || "Desconocida"}`;
 
-document.title = `MeraPets | ${pet.name}`;
+        document.title = `MeraPets | ${pet.name}`;
 
-renderPet(pet);
+        // Dibujo
+        renderPet(pet);
 
-// Mostramos las necesidades aunque falle su actualización.
-let needs = normalizeNeeds(pet.needs);
+        // Necesidades
+        const needs = normalizeNeeds(pet.needs);
+        currentPet.needs = needs;
 
-currentPet.needs = needs;
-displayNeeds(needs);
-showDialogue();
+        displayNeeds(needs);
+        showDialogue();
 
-// Actualizamos las necesidades por separado.
-try {
-    needs = await updateNeeds(pet);
-
-    currentPet.needs = needs;
-    displayNeeds(needs);
-    showDialogue();
-
-} catch (error) {
-    console.error("Error actualizando necesidades:", error);
-}
+        // Actualización independiente
+        updateNeeds(pet)
+            .then(updatedNeeds => {
+                currentPet.needs = updatedNeeds;
+                displayNeeds(updatedNeeds);
+                showDialogue();
+            })
+            .catch(error => {
+                console.error("Error actualizando necesidades:", error);
+            });
 
     } catch (error) {
         console.error("Error cargando mascota:", error);
