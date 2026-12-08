@@ -1,6 +1,6 @@
 
 import { supabase } from "./supabase.js";
-import { getDialogue } from "./comportamientos/dialogos.js";
+import { getDialogue } from "./comportamiento/dialogos.js";
 
 console.log("PET.JS SE ESTÁ EJECUTANDO");
 const params = new URLSearchParams(window.location.search);
