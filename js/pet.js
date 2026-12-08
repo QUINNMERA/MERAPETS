@@ -28,8 +28,9 @@ function addLayer(path, className) {
         index === 0 ? part : encodeURIComponent(part)
     ).join("/");
 
-    image.onerror = () => image.remove();
-
+image.onerror = () => {
+    console.error("NO SE PUDO CARGAR ESTA CAPA:", image.src);
+};
     art.appendChild(image);
 }
 
