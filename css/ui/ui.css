@@ -137,26 +137,19 @@ button:disabled,
 .ui-button--plain {
     background: var(--ui-cream);
 }
-
 /* =========================================================
    VENTANAS Y MARCOS
-   Todas las imágenes de UI se utilizan como bordes.
    ========================================================= */
 
 .ui-window,
 .ui-frame,
 .ui-message {
     box-sizing: border-box;
-
-    border: var(--ui-border-width) solid transparent;
-
-    border-image-source: var(--ui-border-general-image);
-    border-image-slice: var(--ui-border-slice) fill;
-    border-image-width: var(--ui-border-width);
-    border-image-outset: 0;
-    border-image-repeat: round;
-
     padding: 22px;
+
+    border: 18px solid transparent;
+    border-image: url("../../assets/UI/borde.png") 90 fill round;
+
     background: transparent;
     color: var(--ui-text);
 }
@@ -166,7 +159,7 @@ button:disabled,
 .ui-window--success,
 .ui-frame--success,
 .ui-message--success {
-    border-image-source: var(--ui-border-success-image);
+    border-image: url("../../assets/UI/BordeVerdeSolido.png") 90 fill round;
 }
 
 /* Marco de advertencia */
@@ -174,15 +167,8 @@ button:disabled,
 .ui-window--warning,
 .ui-frame--warning,
 .ui-message--warning {
-    border-image-source: var(--ui-border-warning-image);
+    border-image: url("../../assets/UI/advertencia.png") 90 fill round;
 }
-
-/* Mensajes */
-
-.ui-message {
-    padding: 20px;
-}
-
 /* =========================================================
    FORMULARIOS
    ========================================================= */
