@@ -7,6 +7,10 @@
 
     <title>MeraPets | Mi pradera</title>
 
+    <!-- UI GLOBAL -->
+    <link rel="stylesheet" href="css/ui/ui.css">
+
+    <!-- ESTILOS PROPIOS DE LA PRADERA -->
     <link rel="stylesheet" href="css/field.css?v=3">
 </head>
 
@@ -19,13 +23,14 @@
             <!-- ENCABEZADO -->
             <header class="field-header">
                 <h1 id="field-title">Mi pradera</h1>
+
                 <span class="field-subtitle">
                     ¡Un lugar para tus mascotas!
                 </span>
             </header>
 
             <!-- BANNER DE ADOPCIÓN -->
-            <section class="adoption-banner">
+            <section class="adoption-banner ui-window--success">
 
                 <div class="adoption-banner-text">
                     <span class="adoption-eyebrow">
@@ -53,7 +58,7 @@
             <div class="dashboard">
 
                 <!-- MENÚ DE MASCOTAS -->
-                <section class="panel pet-menu-panel">
+                <section class="panel pet-menu-panel ui-window">
                     <h2>Mis mascotas</h2>
 
                     <select id="pet-selector" multiple>
@@ -66,7 +71,7 @@
                 </section>
 
                 <!-- TIENDA -->
-                <section class="panel shop-panel">
+                <section class="panel shop-panel ui-window">
                     <h2>Tiendita de comida</h2>
 
                     <div class="placeholder">
@@ -78,7 +83,7 @@
                 </section>
 
                 <!-- ESTADÍSTICAS -->
-                <section class="panel stats-panel">
+                <section class="panel stats-panel ui-window">
                     <h2>Estado de las mascotas</h2>
 
                     <div class="stats-placeholder">
@@ -113,7 +118,7 @@
             </div>
 
             <!-- MENSAJES DEL JUEGO -->
-            <p id="field-message">
+            <p id="field-message" class="ui-message">
                 Cargando tus mascotas...
             </p>
 
