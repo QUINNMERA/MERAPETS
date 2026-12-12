@@ -13,7 +13,8 @@
     --ui-cream: #fffdf4;
     --ui-text: #75474d;
 
-   --ui-grass-image: url("../../assets/UI/pasto.png");
+/* ASSETS */
+--ui-grass-image: url("../../assets/UI/pasto.png");
 --ui-button-pressed-image: url("../../assets/UI/botonPresionado.png");
 
 --ui-border-general-image: url("../../assets/UI/borde.png");
