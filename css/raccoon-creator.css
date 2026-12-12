@@ -64,7 +64,7 @@ body {
 }
 
 /* Orden de las capas */
-#raccoon-tail { z-index: 1; }
+#raccoon-tail { z-index: 7; }
 #raccoon-color { z-index: 2; }
 #raccoon-ears { z-index: 3; }
 #raccoon-personality { z-index: 4; }
