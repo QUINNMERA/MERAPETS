@@ -154,7 +154,7 @@ button:disabled,
     border-image-slice: var(--ui-border-slice) fill;
     border-image-width: var(--ui-border-width);
     border-image-outset: 0;
-    border-image-repeat: stretch;
+    border-image-repeat: repeat;
 
     padding: 22px;
     background: transparent;
