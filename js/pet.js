@@ -461,8 +461,8 @@ function showDialogue() {
         currentPet.id
     );
 
-    dialogueElement.textContent =
-        dialogue ?? "¡Hola! Me alegra que hayas venido.";
+ dialogueElement.textContent =
+  dialogue ?? "¡Hola! Me alegra que hayas venido.";
 }
 
 
