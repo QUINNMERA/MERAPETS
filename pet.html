@@ -7,10 +7,10 @@
 
     <title>MeraPets | Mi mascota</title>
 
-    <!-- Estilos globales -->
+    <!-- UI global -->
     <link rel="stylesheet" href="css/ui/ui.css">
 
-    <!-- Estilos específicos de esta página -->
+    <!-- CSS específico -->
     <link rel="stylesheet" href="css/pet.css">
     <link rel="stylesheet" href="css/food.css">
 </head>
@@ -24,13 +24,13 @@
             <a href="field.html" class="back-button">
                 ← Volver a la pradera
             </a>
-
             <span>MeraPets</span>
         </header>
 
 
         <!-- SELECTOR DE MASCOTAS -->
         <section class="pet-picker ui-window">
+
             <label for="pet-selector">
                 Elegí qué mascota querés cuidar:
             </label>
@@ -38,21 +38,22 @@
             <select id="pet-selector" disabled>
                 <option>Cargando mascotas...</option>
             </select>
+
         </section>
 
 
-        <!-- PERFIL DE LA MASCOTA -->
+        <!-- PERFIL -->
         <section class="pet-profile">
 
-            <!-- ESCENARIO -->
+            <!-- ESCENARIO DE LA MASCOTA -->
             <div class="pet-art-container ui-window">
 
                 <div id="pet-stage">
 
-                    <!-- INVENTARIO DE COMIDA -->
+                    <!-- INVENTARIO -->
                     <div id="food-inventory"></div>
 
-                    <!-- JABÓN PARA LIMPIAR -->
+                    <!-- JABÓN -->
                     <div id="soap-container">
 
                         <img
@@ -72,11 +73,12 @@
                     <div id="pet-art"></div>
 
                 </div>
+
             </div>
 
 
-            <!-- INFORMACIÓN -->
-            <section class="pet-information">
+            <!-- INFORMACIÓN DE LA MASCOTA -->
+            <section class="pet-information ui-window">
 
                 <h1 id="pet-name">Cargando...</h1>
 
@@ -93,54 +95,39 @@
                 <h2>Necesidades</h2>
 
                 <div class="need">
-
                     <label>🍗 Hambre</label>
-
                     <span id="hunger-value">100</span>
 
                     <div class="progress">
                         <div id="hunger-bar"></div>
                     </div>
-
                 </div>
 
-
                 <div class="need">
-
                     <label>⚡ Energía</label>
-
                     <span id="energy-value">100</span>
 
                     <div class="progress">
                         <div id="energy-bar"></div>
                     </div>
-
                 </div>
 
-
                 <div class="need">
-
                     <label>💗 Felicidad</label>
-
                     <span id="happiness-value">100</span>
 
                     <div class="progress">
                         <div id="happiness-bar"></div>
                     </div>
-
                 </div>
 
-
                 <div class="need">
-
                     <label>🧼 Higiene</label>
-
                     <span id="hygiene-value">100</span>
 
                     <div class="progress">
                         <div id="hygiene-bar"></div>
                     </div>
-
                 </div>
 
             </section>
@@ -151,7 +138,7 @@
 
                 <h2>Hablar con tu mascota</h2>
 
-                <div id="pet-dialogue" class="ui-message">
+                <div id="pet-dialogue">
                     ¡Hola!
                 </div>
 
