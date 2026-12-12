@@ -9,10 +9,6 @@ let foodGhost = null;
 
 // Cargar comidas desde Supabase
 async function loadFoodInventory() {
-
-    console.log("INVENTARIO RECIBIDO:", data);
-console.log("ERROR:", error);
-console.log("CANTIDAD DE OBJETOS:", data?.length);
     const { data: { user }, error: authError } =
         await supabase.auth.getUser();
 
@@ -20,6 +16,8 @@ console.log("CANTIDAD DE OBJETOS:", data?.length);
         console.error("No se pudo obtener el usuario.");
         return;
     }
+
+    console.log("USUARIO ACTUAL:", user.id);
 
     const { data, error } = await supabase
         .from("inventory")
@@ -36,13 +34,17 @@ console.log("CANTIDAD DE OBJETOS:", data?.length);
         `)
         .eq("owner_id", user.id);
 
+    // DEBUG
+    console.log("INVENTARIO RECIBIDO:", data);
+    console.log("ERROR:", error);
+    console.log("CANTIDAD DE OBJETOS:", data?.length);
+
     if (error) {
         console.error("Error cargando inventario:", error);
         return;
     }
 
     foods = {};
-    console.log("USUARIO ACTUAL:", user.id);
 
     data.forEach(row => {
         const item = row.items;
@@ -59,6 +61,8 @@ console.log("CANTIDAD DE OBJETOS:", data?.length);
             effects: item.metadata?.effects || {}
         };
     });
+
+    console.log("COMIDAS CARGADAS:", foods);
 
     renderInventory();
 }
