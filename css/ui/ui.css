@@ -165,17 +165,32 @@ button:disabled,
     padding: 20px;
 }
 
-/* Ventanas */
+/* ---------- VENTANAS ---------- */
+
 .ui-window {
+    box-sizing: border-box;
+
+    border: 18px solid transparent;
+
+    border-image-source: var(--ui-border-general-image);
+    border-image-slice: 9 fill;
+    border-image-width: 18px;
+    border-image-repeat: stretch;
+
     padding: 22px;
+    background: transparent;
 }
 
-/* Evita que las imágenes y contenidos desborden los marcos */
-.ui-frame > *,
-.ui-window > *,
-.ui-message > * {
-    max-width: 100%;
+/* Variante verde */
+.ui-window--success {
+    border-image-source: var(--ui-border-success-image);
 }
+
+/* Variante de advertencia */
+.ui-window--warning {
+    border-image-source: var(--ui-border-warning-image);
+}
+
 
 
 /* ---------- Campos de formulario ---------- */
