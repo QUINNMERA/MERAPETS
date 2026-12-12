@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeraPets | Raccoon Creator</title>
+    <link rel="stylesheet" href="css/raccoon-creator.css">
+</head>
+<body>
+    <main class="creator">
+        <header class="creator-header">
+            <h1>Raccoon Creator</h1>
+            <p>Diseñá tu propio mapache.</p>
+        </header>
+
+        <section class="preview-section">
+            <h2>Vista previa</h2>
+
+            <div id="raccoon-container" aria-label="Vista previa del mapache">
+                <img id="raccoon-tail" alt="Cola">
+                <img id="raccoon-color" alt="Pelaje">
+                <img id="raccoon-ears" alt="Orejas">
+                <img id="raccoon-personality" alt="Personalidad">
+                <img id="raccoon-lineart" alt="Contorno">
+            </div>
+
+            <label class="name-label" for="raccoon-name">Nombre</label>
+            <input
+                id="raccoon-name"
+                type="text"
+                maxlength="24"
+                placeholder="Nombre de tu mapache"
+            >
+
+            <div class="preview-buttons">
+                <button id="random-button" type="button">
+                    Generar aleatoriamente
+                </button>
+                <button id="save-raccoon" type="button">
+                    Guardar mi mapache
+                </button>
+            </div>
+
+            <p id="save-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="options-section">
+            <h2>Personalización</h2>
+
+            <div class="option-grid">
+                <label>Color de pelaje
+                    <select id="color-select">
+                        <option value="gris">Gris</option>
+                        <option value="azul">Azul</option>
+                        <option value="verde">Verde</option>
+                        <option value="lila">Lila</option>
+                        <option value="rosa">Rosa</option>
+                    </select>
+                </label>
+
+                <label>Orejas
+                    <select id="ears-select">
+                        <option value="caidas">Caídas</option>
+                        <option value="peludas">Peludas</option>
+                        <option value="polygon">Polygon</option>
+                        <option value="puntiagudas">Puntiagudas</option>
+                    </select>
+                </label>
+
+                <label>Cola
+                    <select id="tail-select">
+                        <option value="largas">Larga</option>
+                        <option value="puntiagudas">Puntiaguda</option>
+                        <option value="simple">Simple</option>
+                    </select>
+                </label>
+
+                <label>Personalidad
+                    <select id="personality-select">
+                        <option value="16 silly.png">Silly</option>
+                        <option value="17 diva.png">Diva</option>
+                        <option value="18 sensible.png">Sensible</option>
+                        <option value="19 serio.png">Serio</option>
+                        <option value="20 flojo.png">Flojo</option>
+                        <option value="21 forro.png">Forro</option>
+                    </select>
+                </label>
+            </div>
+
+            <p class="hint">
+                Las orejas y la cola cambian automáticamente para combinar
+                con el color de pelaje seleccionado.
+            </p>
+        </section>
+    </main>
+
+    <script type="module" src="js/raccoon-creator.js"></script>
+</body>
+</html>
