@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Excursión | MeraPets</title>
+
+    <link rel="stylesheet" href="css/ui/ui.css">
+    <link rel="stylesheet" href="css/excursion.css">
+</head>
+
+<body>
+
+    <main class="excursion-page">
+
+        <!-- ENCABEZADO -->
+        <header class="excursion-header">
+            <a href="field.html" class="back-button">
+                ← Volver
+            </a>
+
+            <div>
+                <p class="eyebrow">AVENTURAS MERAPETS</p>
+                <h1>¡Hora de explorar!</h1>
+                <p class="subtitle">
+                    Elegí a tus compañeros para esta aventura.
+                </p>
+            </div>
+        </header>
+
+
+        <!-- DESTINO -->
+        <section class="excursion-destination ui-window">
+
+            <div class="destination-art">
+                <span>🏜️</span>
+            </div>
+
+            <div class="destination-info">
+                <p class="eyebrow">DESTINO DISPONIBLE</p>
+                <h2>Desierto</h2>
+                <p>
+                    Un lugar lleno de secretos, criaturas
+                    y tesoros por descubrir.
+                </p>
+            </div>
+
+            <span class="destination-tag">Disponible</span>
+
+        </section>
+
+
+        <!-- SELECTOR DE MASCOTAS -->
+        <section class="pet-selection-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TU EQUIPO</p>
+                    <h2>Elegí tus mascotas</h2>
+                    <p>Seleccioná las mascotas que participarán.</p>
+                </div>
+
+                <div class="selection-counter">
+                    <span id="selected-count">0</span>
+                    <span id="selection-limit">/ 1</span>
+                </div>
+            </div>
+
+            <p id="pet-message" class="pet-message" aria-live="polite">
+                Cargando tus mascotas...
+            </p>
+
+            <div
+                id="pets-grid"
+                class="pets-grid"
+                aria-live="polite"
+            ></div>
+
+        </section>
+
+
+        <!-- MODALIDAD -->
+        <section class="mode-section ui-window">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MODALIDAD</p>
+                    <h2>¿Cómo querés explorar?</h2>
+                </div>
+            </div>
+
+            <div class="mode-options">
+
+                <button
+                    type="button"
+                    class="mode-card selected"
+                    data-mode="1"
+                    aria-pressed="true"
+                >
+                    <span class="mode-icon">🐾</span>
+                    <span class="mode-name">Individual</span>
+                    <span class="mode-description">1 mascota · 5 eventos</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="mode-card"
+                    data-mode="2"
+                    aria-pressed="false"
+                >
+                    <span class="mode-icon">🐾🐾</span>
+                    <span class="mode-name">Dúo</span>
+                    <span class="mode-description">2 mascotas · 4 eventos</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="mode-card"
+                    data-mode="4"
+                    aria-pressed="false"
+                >
+                    <span class="mode-icon">🐾🐾</span>
+                    <span class="mode-name">Escuadrón</span>
+                    <span class="mode-description">4 mascotas · 2 eventos</span>
+                </button>
+
+            </div>
+
+            <p class="mode-warning" id="mode-warning">
+                Al cambiar de modalidad, se reiniciará tu selección.
+            </p>
+
+        </section>
+
+
+        <!-- INICIO -->
+        <section class="start-section">
+
+            <p id="start-message" aria-live="polite">
+                Elegí tus mascotas para continuar.
+            </p>
+
+            <button
+                type="button"
+                id="start-expedition"
+                class="start-button"
+                disabled
+            >
+                Comenzar excursión
+            </button>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/excursion.js"></script>
+
+</body>
+</html>
