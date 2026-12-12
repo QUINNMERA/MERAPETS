@@ -218,6 +218,74 @@ function renderKiwi(root, data) {
 }
 
 
+// MAPACHE 🦝
+function renderRaccoon(root, data) {
+    const a = data.appearance || {};
+    const base = "assets/pets/raccoon/239 sin título/";
+
+    const colorFiles = {
+        gris: "23 gris.png",
+        azul: "24 azul.png",
+        verde: "25 verde.png",
+        lila: "26 lila.png",
+        rosa: "27 rosa.png"
+    };
+
+    const personalityFiles = {
+        silly: "16 silly.png",
+        diva: "17 diva.png",
+        sensible: "18 sensible.png",
+        serio: "19 serio.png",
+        flojo: "20 flojo.png",
+        forro: "21 forro.png"
+    };
+
+    const ears = a.ears || {};
+    const tail = a.tail || {};
+
+    const color = String(a.color || "").toLowerCase();
+
+    const personality = personalityFiles[
+        String(a.personality || data.personality || "")
+            .replace(".png", "")
+            .replace(/^\d+\s*/, "")
+            .toLowerCase()
+    ];
+
+    // Orden de capas
+    addLayer(
+        root,
+        "raccoon-tail",
+        `${base}colas/${tail.type}/${tail.asset}`
+    );
+
+    addLayer(
+        root,
+        "raccoon-color",
+        `${base}colores/${colorFiles[color]}`
+    );
+
+    addLayer(
+        root,
+        "raccoon-ears",
+        `${base}orejas/${ears.type}/${ears.asset}`
+    );
+
+    addLayer(
+        root,
+        "raccoon-personality",
+        personality
+            ? `${base}personalidades/${personality}`
+            : ""
+    );
+
+    addLayer(
+        root,
+        "raccoon-lineart",
+        `${base}22 lineart principal.png`
+    );
+}
+
 function zoomToPet(node, petId) {
     const rect = node.getBoundingClientRect();
     const clone = node.cloneNode(true);
@@ -271,14 +339,16 @@ function createPetNode(data, index) {
     node.appendChild(art);
 
     if (data.species === "flan") {
-        renderFlan(art, data);
-    } else if (data.species === "crocodile") {
-        renderCrocodile(art, data);
-    } else if (data.species === "bunny") {
-        renderBunny(art, data);
-    } else if (data.species === "kiwi") {
-        renderKiwi(art, data);
-    } else {
+    renderFlan(art, data);
+} else if (data.species === "crocodile") {
+    renderCrocodile(art, data);
+} else if (data.species === "bunny") {
+    renderBunny(art, data);
+} else if (data.species === "kiwi") {
+    renderKiwi(art, data);
+} else if (data.species === "raccoon") {
+    renderRaccoon(art, data);
+} else {
         const unknown = document.createElement("span");
         unknown.className = "field-pet-unknown";
         unknown.textContent = "🐾";
