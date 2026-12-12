@@ -7,102 +7,171 @@
 
     <title>MeraPets | Mi mascota</title>
 
+    <!-- Estilos globales -->
+    <link rel="stylesheet" href="css/ui/ui.css">
+
+    <!-- Estilos específicos de esta página -->
     <link rel="stylesheet" href="css/pet.css">
     <link rel="stylesheet" href="css/food.css">
-    <link rel="stylesheet" href="css/ui/ui.css">
 </head>
 
 <body>
 
     <main class="pet-page">
 
+        <!-- ENCABEZADO -->
         <header class="pet-header">
-            <a href="field.html" class="back-button">← Volver a la pradera</a>
+            <a href="field.html" class="back-button">
+                ← Volver a la pradera
+            </a>
+
             <span>MeraPets</span>
         </header>
 
-        <section class="pet-picker">
-            <label for="pet-selector">Elegí qué mascota querés cuidar:</label>
+
+        <!-- SELECTOR DE MASCOTAS -->
+        <section class="pet-picker ui-window">
+            <label for="pet-selector">
+                Elegí qué mascota querés cuidar:
+            </label>
+
             <select id="pet-selector" disabled>
                 <option>Cargando mascotas...</option>
             </select>
         </section>
 
+
+        <!-- PERFIL DE LA MASCOTA -->
         <section class="pet-profile">
 
-            <div class="pet-art-container">
-               <div id="pet-stage">
-                <div id="food-inventory"></div>
-                <div id="soap-container">
-    <img
-        id="soap-tool"
-        src="assets/soap.png"
-        alt="Jabón"
-        draggable="false"
-    >
-    <span>¡Arrastrá el jabón para limpiar!</span>
-</div>
-                <div id="pet-art"></div>
-</div>
+            <!-- ESCENARIO -->
+            <div class="pet-art-container ui-window">
+
+                <div id="pet-stage">
+
+                    <!-- INVENTARIO DE COMIDA -->
+                    <div id="food-inventory"></div>
+
+                    <!-- JABÓN PARA LIMPIAR -->
+                    <div id="soap-container">
+
+                        <img
+                            id="soap-tool"
+                            src="assets/soap.png"
+                            alt="Jabón"
+                            draggable="false"
+                        >
+
+                        <span>
+                            ¡Arrastrá el jabón para limpiar!
+                        </span>
+
+                    </div>
+
+                    <!-- MASCOTA -->
+                    <div id="pet-art"></div>
+
+                </div>
             </div>
 
-            <h1 id="pet-name">Cargando...</h1>
-            <p id="pet-species"></p>
-            <p id="pet-personality"></p>
 
-            <section class="needs-panel">
+            <!-- INFORMACIÓN -->
+            <section class="pet-information">
+
+                <h1 id="pet-name">Cargando...</h1>
+
+                <p id="pet-species"></p>
+
+                <p id="pet-personality"></p>
+
+            </section>
+
+
+            <!-- NECESIDADES -->
+            <section class="needs-panel ui-window">
+
                 <h2>Necesidades</h2>
 
                 <div class="need">
+
                     <label>🍗 Hambre</label>
+
                     <span id="hunger-value">100</span>
+
                     <div class="progress">
                         <div id="hunger-bar"></div>
                     </div>
+
                 </div>
 
+
                 <div class="need">
+
                     <label>⚡ Energía</label>
+
                     <span id="energy-value">100</span>
+
                     <div class="progress">
                         <div id="energy-bar"></div>
                     </div>
+
                 </div>
 
+
                 <div class="need">
+
                     <label>💗 Felicidad</label>
+
                     <span id="happiness-value">100</span>
+
                     <div class="progress">
                         <div id="happiness-bar"></div>
                     </div>
+
                 </div>
 
+
                 <div class="need">
+
                     <label>🧼 Higiene</label>
+
                     <span id="hygiene-value">100</span>
+
                     <div class="progress">
                         <div id="hygiene-bar"></div>
                     </div>
+
                 </div>
+
             </section>
 
-            <section class="dialogue-panel">
+
+            <!-- DIÁLOGOS -->
+            <section class="dialogue-panel ui-window">
+
                 <h2>Hablar con tu mascota</h2>
 
-                <div id="pet-dialogue">
+                <div id="pet-dialogue" class="ui-message">
                     ¡Hola!
                 </div>
 
-                <button id="talk-button">
+                <button
+                    id="talk-button"
+                    class="ui-button--green"
+                >
                     Hablar
                 </button>
+
             </section>
 
         </section>
 
     </main>
 
+
+    <!-- SCRIPTS -->
     <script type="module" src="js/pet.js"></script>
     <script type="module" src="js/food.js"></script>
+
 </body>
 </html>
