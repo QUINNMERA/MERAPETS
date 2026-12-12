@@ -150,3 +150,36 @@ body {
         padding: 16px;
     }
 }
+
+#soap-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin: 15px auto;
+}
+
+#soap-tool {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+#soap-tool.is-dragging {
+    position: fixed;
+    z-index: 9999;
+    cursor: grabbing;
+    pointer-events: none;
+}
+
+#soap-container span {
+    color: #78906e;
+    font-size: 13px;
+}
+
+#pet-art {
+    pointer-events: auto;
+}

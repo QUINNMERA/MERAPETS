@@ -198,6 +198,140 @@ function displayNeeds(needs) {
     });
 }
 
+// 🧼 SISTEMA DE LIMPIEZA
+
+const soap = document.getElementById("soap-tool");
+
+let cleaning = false;
+let lastPointer = null;
+let lastCleanTime = 0;
+let originalNeeds = null;
+
+function startCleaning(event) {
+    if (!currentPet || !soap) return;
+
+    event.preventDefault();
+
+    cleaning = true;
+    lastPointer = {
+        x: event.clientX,
+        y: event.clientY
+    };
+
+    originalNeeds = { ...currentPet.needs };
+
+    const rect = soap.getBoundingClientRect();
+
+    soap.classList.add("is-dragging");
+    soap.style.left = `${rect.left}px`;
+    soap.style.top = `${rect.top}px`;
+    soap.style.width = `${rect.width}px`;
+    soap.style.height = `${rect.height}px`;
+
+    moveSoap(event);
+
+    document.addEventListener("pointermove", moveSoap);
+    document.addEventListener("pointerup", stopCleaning, { once: true });
+    document.addEventListener("pointercancel", stopCleaning, { once: true });
+}
+
+function moveSoap(event) {
+    if (!cleaning) return;
+
+    // Mover el jabón junto al cursor
+    soap.style.left = `${event.clientX - 35}px`;
+    soap.style.top = `${event.clientY - 35}px`;
+
+    const dx = event.clientX - lastPointer.x;
+    const dy = event.clientY - lastPointer.y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    lastPointer = {
+        x: event.clientX,
+        y: event.clientY
+    };
+
+    // Comprobar si el jabón está sobre la mascota
+    const rect = art.getBoundingClientRect();
+
+    const overPet =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+
+    // Tiene que haber movimiento para limpiar
+    const now = Date.now();
+
+    if (
+        overPet &&
+        distance >= 3 &&
+        now - lastCleanTime >= 120
+    ) {
+        const needs = currentPet.needs;
+
+        if (needs.hygiene < 100) {
+            needs.hygiene = Math.min(100, needs.hygiene + 1);
+
+            displayNeeds(needs);
+            showDialogue();
+        }
+
+        lastCleanTime = now;
+    }
+}
+
+async function stopCleaning() {
+    if (!cleaning) return;
+
+    cleaning = false;
+
+    document.removeEventListener("pointermove", moveSoap);
+    document.removeEventListener("pointercancel", stopCleaning);
+
+    soap.classList.remove("is-dragging");
+    soap.style.left = "";
+    soap.style.top = "";
+    soap.style.width = "";
+    soap.style.height = "";
+
+    lastPointer = null;
+
+    try {
+        // Guardar la higiene actual
+        const { error } = await supabase
+            .from("pets")
+            .update({
+                needs: {
+                    ...currentPet.needs,
+                    satisfaction: currentPet.needs.happiness
+                },
+                last_updated: new Date().toISOString()
+            })
+            .eq("id", currentPet.id);
+
+        if (error) throw error;
+
+        console.log("¡Mascota limpia!", currentPet.needs.hygiene);
+
+    } catch (error) {
+        console.error("Error guardando la limpieza:", error);
+
+        // Restaurar los valores anteriores si falla el guardado
+        currentPet.needs = originalNeeds;
+        displayNeeds(currentPet.needs);
+        showDialogue();
+
+        alert("No se pudo guardar la limpieza. Intentá nuevamente.");
+    }
+
+    originalNeeds = null;
+}
+
+if (soap) {
+    soap.addEventListener("pointerdown", startCleaning);
+}
+
 function showDialogue() {
     if (!currentPet) return;
 
