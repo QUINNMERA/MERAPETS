@@ -176,27 +176,62 @@ export const dialogues = {
 
 };
 
-export function getDialogue(species, personality, needs = {}) {
+export function getDialogue(species, personality, needs = {}, petId = "default") {
+
     const speciesDialogues = dialogues[species] || {};
     const personalityDialogues = speciesDialogues[personality] || [];
 
+    // Historial de diálogos utilizados
+    const storageKey = `merapets_dialogues_${petId}`;
+
+    let usedDialogues = [];
+
+    try {
+        usedDialogues = JSON.parse(localStorage.getItem(storageKey)) || [];
+    } catch {
+        usedDialogues = [];
+    }
+
+    // Diálogos especiales según necesidades
+    let specialDialogue = null;
+
     if (needs.hunger <= 25) {
-        return "Tengo muchísima hambre...";
+        specialDialogue = "Tengo muchísima hambre...";
+    } else if (needs.energy <= 25) {
+        specialDialogue = "Estoy agotado. Necesito descansar.";
+    } else if (needs.happiness <= 25) {
+        specialDialogue = "Hoy no me siento muy feliz...";
     }
 
-    if (needs.energy <= 25) {
-        return "Estoy agotado. Necesito descansar.";
+    // Si hay un diálogo especial, también se registra
+    if (specialDialogue) {
+        const key = `special:${specialDialogue}`;
+
+        if (!usedDialogues.includes(key)) {
+            usedDialogues.push(key);
+            localStorage.setItem(storageKey, JSON.stringify(usedDialogues));
+            return specialDialogue;
+        }
     }
 
-    if (needs.happiness <= 25) {
-        return "Hoy no me siento muy feliz...";
+    // Filtrar diálogos que todavía no aparecieron
+    const availableDialogues = personalityDialogues.filter(
+        dialogue => !usedDialogues.includes(dialogue)
+    );
+
+    // Si ya se dijeron todos, no repetir ninguno
+    if (availableDialogues.length === 0) {
+        return null;
     }
 
-    if (personalityDialogues.length === 0) {
-        return "¡Hola! Me alegra que hayas venido.";
-    }
-
-    return personalityDialogues[
-        Math.floor(Math.random() * personalityDialogues.length)
+    // Elegir uno aleatorio
+    const selectedDialogue = availableDialogues[
+        Math.floor(Math.random() * availableDialogues.length)
     ];
+
+    // Guardarlo en el historial
+    usedDialogues.push(selectedDialogue);
+    localStorage.setItem(storageKey, JSON.stringify(usedDialogues));
+
+    return selectedDialogue;
 }

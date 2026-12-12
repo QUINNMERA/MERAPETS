@@ -453,11 +453,12 @@ if (soap) {
 function showDialogue() {
     if (!currentPet) return;
 
-    dialogueElement.textContent = getDialogue(
-        currentPet.species,
-        currentPet.personality,
-        currentPet.needs
-    );
+    const dialogue = getDialogue(
+    currentPet.species,
+    currentPet.personality,
+    currentPet.needs,
+    currentPet.id
+);
 }
 
 // ==========================================
@@ -564,8 +565,7 @@ async function loadPet() {
         console.error("Error cargando mascotas:", error);
 
         nameElement.textContent = "No se pudieron cargar tus mascotas";
-        dialogueElement.textContent = error.message;
-    }
+        dialogueElement.textContent = dialogue ?? "¡Hola! Me alegra que hayas venido.";    }
 }
 
 if (petSelector) {
