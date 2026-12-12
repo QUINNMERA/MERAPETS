@@ -1,3 +1,4 @@
+
 let foods = {};
 
 const inventory = document.getElementById("food-inventory");
@@ -56,6 +57,42 @@ async function loadFoodInventory() {
 
     renderInventory();
 }
+
+// Dibujar inventario
+function renderInventory() {
+    if (!inventory) {
+        console.error("No se encontró #food-inventory");
+        return;
+    }
+
+    inventory.innerHTML = "";
+
+    Object.entries(foods).forEach(([id, food]) => {
+        const item = document.createElement("div");
+        item.className = "food-item";
+
+        item.innerHTML = `
+            <img src="${food.image}" alt="${food.name}">
+            <span class="food-amount">${food.amount}</span>
+        `;
+
+        item.title = food.name;
+
+        if (food.amount <= 0) {
+            item.classList.add("empty");
+        }
+
+        item.addEventListener("pointerdown", (event) => {
+            if (food.amount <= 0) return;
+
+            event.preventDefault();
+            startDragging(id, event);
+        });
+
+        inventory.appendChild(item);
+    });
+}
+
 // Empezar a arrastrar
 function startDragging(foodId, event) {
     draggedFood = foodId;
@@ -102,6 +139,7 @@ function stopDragging(event) {
     draggedFood = null;
 }
 
+// Alimentar mascota
 function feedPet(foodId) {
     const food = foods[foodId];
 
@@ -118,4 +156,6 @@ function feedPet(foodId) {
         })
     );
 }
-renderInventory();
+
+// Inicializar
+loadFoodInventory();
