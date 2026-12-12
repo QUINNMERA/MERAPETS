@@ -167,7 +167,7 @@ button:disabled,
 .ui-window--warning,
 .ui-frame--warning,
 .ui-message--warning {
-    border-image: url("../../assets/UI/advertencia.png") 90 fill round;
+    border-image: url("../../assets/UI/advertencia.png") 9 fill round;
 }
 /* =========================================================
    FORMULARIOS
