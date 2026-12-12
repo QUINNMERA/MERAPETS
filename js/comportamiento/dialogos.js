@@ -181,18 +181,20 @@ export function getDialogue(species, personality, needs = {}, petId = "default")
     const speciesDialogues = dialogues[species] || {};
     const personalityDialogues = speciesDialogues[personality] || [];
 
-    // Historial de diálogos utilizados
     const storageKey = `merapets_dialogues_${petId}`;
 
-    let usedDialogues = [];
+    let history = {};
 
     try {
-        usedDialogues = JSON.parse(localStorage.getItem(storageKey)) || [];
+        history = JSON.parse(localStorage.getItem(storageKey)) || {};
     } catch {
-        usedDialogues = [];
+        history = {};
     }
 
-    // Diálogos especiales según necesidades
+    // ==========================================
+    // DIÁLOGOS ESPECIALES
+    // ==========================================
+
     let specialDialogue = null;
 
     if (needs.hunger <= 25) {
@@ -203,35 +205,52 @@ export function getDialogue(species, personality, needs = {}, petId = "default")
         specialDialogue = "Hoy no me siento muy feliz...";
     }
 
-    // Si hay un diálogo especial, también se registra
     if (specialDialogue) {
-        const key = `special:${specialDialogue}`;
+        const specialKey = "special";
+        const specialHistory = history[specialKey] || [];
 
-        if (!usedDialogues.includes(key)) {
-            usedDialogues.push(key);
-            localStorage.setItem(storageKey, JSON.stringify(usedDialogues));
+        if (!specialHistory.includes(specialDialogue)) {
+            specialHistory.push(specialDialogue);
+            history[specialKey] = specialHistory;
+
+            localStorage.setItem(storageKey, JSON.stringify(history));
+
             return specialDialogue;
         }
     }
 
-    // Filtrar diálogos que todavía no aparecieron
+    // ==========================================
+    // DIÁLOGOS NORMALES
+    // ==========================================
+
+    if (personalityDialogues.length === 0) {
+        return null;
+    }
+
+    const personalityKey = `${species}_${personality}`;
+
+    let usedDialogues = history[personalityKey] || [];
+
+    // Reiniciar el ciclo cuando se hayan dicho todos
+    if (usedDialogues.length >= personalityDialogues.length) {
+        usedDialogues = [];
+    }
+
+    // Buscar diálogos todavía no utilizados
     const availableDialogues = personalityDialogues.filter(
         dialogue => !usedDialogues.includes(dialogue)
     );
-
-    // Si ya se dijeron todos, no repetir ninguno
-    if (availableDialogues.length === 0) {
-        return null;
-    }
 
     // Elegir uno aleatorio
     const selectedDialogue = availableDialogues[
         Math.floor(Math.random() * availableDialogues.length)
     ];
 
-    // Guardarlo en el historial
     usedDialogues.push(selectedDialogue);
-    localStorage.setItem(storageKey, JSON.stringify(usedDialogues));
+
+    history[personalityKey] = usedDialogues;
+
+    localStorage.setItem(storageKey, JSON.stringify(history));
 
     return selectedDialogue;
 }

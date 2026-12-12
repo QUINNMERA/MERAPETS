@@ -450,16 +450,21 @@ if (soap) {
 // DIÁLOGOS
 // ==========================================
 
+
 function showDialogue() {
-    if (!currentPet) return;
+    if (!currentPet || !dialogueElement) return;
 
     const dialogue = getDialogue(
-    currentPet.species,
-    currentPet.personality,
-    currentPet.needs,
-    currentPet.id
-);
+        currentPet.species,
+        currentPet.personality,
+        currentPet.needs,
+        currentPet.id
+    );
+
+    dialogueElement.textContent =
+        dialogue ?? "¡Hola! Me alegra que hayas venido.";
 }
+
 
 // ==========================================
 // SELECTOR DE MASCOTAS
