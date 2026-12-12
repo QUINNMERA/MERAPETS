@@ -76,98 +76,35 @@ body > * {
 }
 
 /* =========================================================
-   BOTONES
-   ========================================================= */
-
-button,
-.ui-button {
-    appearance: none;
-    border: 2px solid var(--ui-brown);
-    border-radius: 12px;
-    padding: 9px 17px;
-
-    background: var(--ui-pink);
-    color: var(--ui-brown);
-
-    font-family: var(--ui-font);
-    font-weight: 800;
-
-    cursor: pointer;
-    box-shadow: var(--ui-shadow);
-
-    transition:
-        transform 100ms ease,
-        filter 100ms ease,
-        box-shadow 100ms ease;
-}
-
-button:hover,
-.ui-button:hover {
-    filter: brightness(1.04);
-}
-
-/* Estado presionado */
-
-button:active,
-.ui-button:active {
-    background-image: var(--ui-button-pressed-image);
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    transform: translateY(2px);
-    box-shadow: none;
-}
-
-button:disabled,
-.ui-button:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    filter: grayscale(0.25);
-    transform: none;
-    box-shadow: none;
-}
-
-/* Variantes */
-
-.ui-button--green {
-    background-color: var(--ui-light-green);
-}
-
-.ui-button--plain {
-    background: var(--ui-cream);
-}
-/* =========================================================
-   VENTANAS Y MARCOS
+   VENTANAS Y MARCOS 9-SLICE
+   Imagen original: 500 x 500 px
    ========================================================= */
 
 .ui-window,
 .ui-frame,
 .ui-message {
     box-sizing: border-box;
-    padding: 22px;
+    padding: 25px;
 
     border: 18px solid transparent;
-    border-image: url("../../assets/UI/borde.png") 90 fill round;
+    border-image: url("../../assets/UI/borde.png") 167 fill / 18px / 0 round;
 
     background: transparent;
     color: var(--ui-text);
 }
 
 /* Marco verde */
-
 .ui-window--success,
 .ui-frame--success,
 .ui-message--success {
-    border-image: url("../../assets/UI/BordeVerdeSolido.png") 90 fill round;
+    border-image: url("../../assets/UI/BordeVerdeSolido.png") 167 fill / 18px / 0 round;
 }
 
 /* Marco de advertencia */
-
 .ui-window--warning,
 .ui-frame--warning,
 .ui-message--warning {
-    border-image: url("../../assets/UI/advertencia.png") 9 fill round;
+    border-image: url("../../assets/UI/advertencia.png") 167 fill / 18px / 0 round;
 }
 /* =========================================================
    FORMULARIOS
