@@ -77,7 +77,7 @@ const tailFiles = {
         azul: "09 lar-azul.png",
         gris: "10 lar-gris.png"
     },
-    puntiagudas: {
+    Puntiagudas: {
         rosa: "43 punt-rosas.png",
         lila: "44 punt-moradas.png",
         verde: "45 punt-verdes.png",
