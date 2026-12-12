@@ -190,13 +190,13 @@ else if (pet.species === "raccoon") {
 
     // Personalidad
     const personalityFiles = {
-        silly: "16 silly.png",
-        diva: "17 diva.png",
-        sensible: "18 sensible.png",
-        serio: "19 serio.png",
-        flojo: "20 flojo.png",
-        forro: "21 forro.png"
-    };
+    silly: "16 silly.png",
+    diva: "17 diva.png",
+    sensible: "18 sensible.png",
+    serio: "19 serio.png",
+    flojo: "20 flojo.png",
+    forro: "21 forro.png"
+};
 
     const personalityValue = String(a.personality || pet.personality || "")
         .replace(/\.png$/i, "");
