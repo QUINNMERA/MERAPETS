@@ -1,4 +1,4 @@
-
+import { supabase } from "./supabase.js";
 let foods = {};
 
 const inventory = document.getElementById("food-inventory");
