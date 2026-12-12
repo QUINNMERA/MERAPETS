@@ -127,41 +127,56 @@ button:disabled,
     background: var(--ui-cream);
 }
 
-/* ---------- Ventanas y paneles ---------- */
+/* ---------- MARCOS DE LA INTERFAZ ---------- */
 
-.ui-window {
-    box-sizing: border-box;
-    padding: 22px;
-    color: var(--ui-text);
-    background-color: var(--ui-cream);
-    border: 18px solid transparent;
-    border-image-source: var(--ui-border-general-image);
-    border-image-slice: 90 fill;
-    border-image-width: 18px;
-    border-image-repeat: stretch;
-}
-
-/* ---------- Mensajes ---------- */
-
+/* Marco general */
+.ui-frame,
+.ui-window,
 .ui-message {
     box-sizing: border-box;
-    padding: 20px;
-    color: var(--ui-text);
+    padding: 22px;
+
     background-color: var(--ui-cream);
+
     border: 18px solid transparent;
     border-image-source: var(--ui-border-general-image);
     border-image-slice: 90 fill;
     border-image-width: 18px;
+    border-image-outset: 0;
     border-image-repeat: stretch;
 }
 
+/* Marco verde */
+.ui-frame--success,
+.ui-window--success,
 .ui-message--success {
     border-image-source: var(--ui-border-success-image);
 }
 
+/* Marco de advertencia */
+.ui-frame--warning,
+.ui-window--warning,
 .ui-message--warning {
     border-image-source: var(--ui-border-warning-image);
 }
+
+/* Mensajes */
+.ui-message {
+    padding: 20px;
+}
+
+/* Ventanas */
+.ui-window {
+    padding: 22px;
+}
+
+/* Evita que las imágenes y contenidos desborden los marcos */
+.ui-frame > *,
+.ui-window > *,
+.ui-message > * {
+    max-width: 100%;
+}
+
 
 /* ---------- Campos de formulario ---------- */
 
