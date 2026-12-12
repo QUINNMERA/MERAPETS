@@ -89,7 +89,90 @@ export const dialogues = {
             "¡Mirá mis dientes!"
         ],
 
-    }
+    },
+
+
+    raccoon: {
+     
+        silly: [
+        "¿Sabías que puedo abrir cosas? No sé cerrarlas, pero puedo abrirlas.",
+        "Encontré una piedrita. Ahora es mi piedrita.",
+        "¿Qué pasa si me meto ahí?",
+        "Tengo un plan. No es un buen plan, pero es un plan.",
+        "¡MIRÁ! ¡Una cosa!",
+        "¿Vos también sentís que hoy es un día para hacer pavadas?",
+        "Me comí algo del suelo. No preguntes.",
+        "¿Y si corremos en círculos?",
+        "Tengo una idea brillante. Se me olvidó.",
+        "Jejeje. No hice nada. Todavía."
+    ],
+
+    diva: [
+        "¿Así pensás recibirme? Esperaba algo mejor.",
+        "Mi pelaje está impecable. Podés admirarlo.",
+        "No estoy de mal humor. Simplemente no estás a mi altura.",
+        "Necesito atención. Mucha.",
+        "¿Dónde está mi comida? No pienso esperar toda la tarde.",
+        "Podés acariciarme. Pero hacelo bien.",
+        "Hoy estoy particularmente precioso.",
+        "No cualquiera tiene el privilegio de cuidarme.",
+        "¿Podrías acomodarme un poquito las orejas?",
+        "Acepto cumplidos, gracias."
+    ],
+
+    sensible: [
+        "Me gusta cuando venís a verme.",
+        "¿Podrías quedarte un ratito más?",
+        "A veces me siento solito cuando no estás.",
+        "Me hace feliz que te acuerdes de mí.",
+        "¿Me das un abracito?",
+        "Tu compañía me tranquiliza.",
+        "Hoy necesito un poquito de cariño.",
+        "Me gusta dormir sabiendo que estás cerca.",
+        "¿Puedo apoyarme en vos?",
+        "Gracias por cuidarme."
+    ],
+
+    serio: [
+        "Hola. Todo está tranquilo.",
+        "Estuve observando el entorno.",
+        "No tengo nada que reportar.",
+        "¿Necesitabas algo?",
+        "He terminado de descansar.",
+        "Todo está bajo control.",
+        "Prefiero mantenerme ocupado.",
+        "No veo motivos para preocuparme.",
+        "Es un buen día para estar tranquilo.",
+        "Estoy escuchando."
+    ],
+
+    flojo: [
+        "Cinco minutitos más...",
+        "¿Es obligatorio levantarse?",
+        "Tengo sueño. Siempre tengo sueño.",
+        "Podría hacer eso... mañana.",
+        "Qué cansancio existir.",
+        "Me acomodé acá. Ya no me muevo.",
+        "¿No podés traerme la comida hasta acá?",
+        "Estoy ocupado descansando.",
+        "Mi actividad favorita es no hacer nada.",
+        "Despertame cuando haya algo interesante."
+    ],
+
+    forro: [
+        "¿Qué mirás?",
+        "No necesito tu ayuda. Bueno, quizás sí.",
+        "Tardaste bastante en venir, ¿no?",
+        "Qué criatura tan peculiar sos.",
+        "No me toques la cola.",
+        "¿Eso era todo? Qué decepción.",
+        "Te estaba esperando. No te emociones.",
+        "No estoy de mal humor. Vos me ponés de mal humor.",
+        "Si me caigo, no te rías.",
+        "Andá a buscarme algo rico. Dale."
+    ]
+},
+
 
 };
 
