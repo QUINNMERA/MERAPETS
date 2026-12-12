@@ -9,6 +9,10 @@ let foodGhost = null;
 
 // Cargar comidas desde Supabase
 async function loadFoodInventory() {
+
+    console.log("INVENTARIO RECIBIDO:", data);
+console.log("ERROR:", error);
+console.log("CANTIDAD DE OBJETOS:", data?.length);
     const { data: { user }, error: authError } =
         await supabase.auth.getUser();
 
@@ -38,6 +42,7 @@ async function loadFoodInventory() {
     }
 
     foods = {};
+    console.log("USUARIO ACTUAL:", user.id);
 
     data.forEach(row => {
         const item = row.items;
