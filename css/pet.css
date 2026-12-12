@@ -187,3 +187,75 @@ body {
 #pet-art {
     pointer-events: auto;
 }
+
+
+/* =========================================================
+   ESCENARIO DE MASCOTA
+   ========================================================= */
+
+#pet-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    position: relative;
+    width: 100%;
+}
+
+/* Inventario de comida */
+
+#food-inventory {
+    position: relative;
+    z-index: 3;
+    order: 1;
+}
+
+/* Zona del jabón */
+
+#soap-container {
+    position: relative;
+    z-index: 2;
+    order: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    margin: 0;
+}
+
+/* Jabón */
+
+#soap-tool {
+    position: relative;
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+    cursor: grab;
+
+    touch-action: none;
+    user-select: none;
+}
+
+/* Mientras se arrastra */
+
+#soap-tool.is-dragging {
+    position: fixed;
+    z-index: 9999;
+
+    cursor: grabbing;
+    pointer-events: none;
+}
+
+/* Mascota */
+
+#pet-art {
+    position: relative;
+    z-index: 1;
+    order: 3;
+
+    margin-top: 10px;
+}
