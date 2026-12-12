@@ -42,11 +42,9 @@ const speciesLabels = {
     flan: "Flan",
     bunny: "Conejo",
     crocodile: "Cocodrilo",
-    dog: "Perro",
-    cat: "Gato",
     kiwi: "Kiwi",
-    moth: "Polilla",
-    rabbit: "Conejo"
+    rabbit: "Conejo",
+    raccoon: "Mapache"
 };
 
 function getSpeciesName(species) {
@@ -274,7 +272,153 @@ function renderBunny(root, pet) {
     }
 }
 
+// ==================================================
+// RENDERIZADO: KIWI 🥝
+// ==================================================
 
+function renderKiwi(root, pet) {
+    const a = pet.appearance || {};
+    const base = "assets/pets/Kiwi/";
+
+    const plumage = cleanFile(a.plumage);
+    const baseLayer = a.base_asset || "base/Capa 5.png";
+    const fleco = cleanFile(a.fleco);
+    const personality = cleanFile(a.personality || pet.personality);
+    const beak = cleanFile(a.beak);
+
+    // Orden de capas: plumaje, base, fleco, personalidad y pico.
+
+    addLayer(
+        root,
+        "kiwi-plumage",
+        `${base}base/Plumaje/${plumage}`
+    );
+
+    addLayer(
+        root,
+        "kiwi-base",
+        `${base}${baseLayer}`
+    );
+
+    addLayer(
+        root,
+        "kiwi-fleco",
+        `${base}base/fleco/${fleco}`
+    );
+
+    addLayer(
+        root,
+        "kiwi-personality",
+        `${base}Personalidad/${personality}`
+    );
+
+    addLayer(
+        root,
+        "kiwi-beak",
+        `${base}pico/${beak}`
+    );
+}
+
+
+// ==================================================
+// RENDERIZADO: MAPACHE 🦝
+// ==================================================
+
+function renderRaccoon(root, pet) {
+    const a = pet.appearance || {};
+    const base = "assets/pets/raccoon/239 sin título/";
+
+    const ears = a.ears || {};
+    const tail = a.tail || {};
+
+    // Colores
+
+    const colorFiles = {
+        gris: "23 gris.png",
+        azul: "24 azul.png",
+        verde: "25 verde.png",
+        lila: "26 lila.png",
+        rosa: "27 rosa.png"
+    };
+
+    const colorKey = String(a.color || "gris").toLowerCase();
+    const colorFile = colorFiles[colorKey] || cleanFile(a.color);
+
+    // Cola
+
+    if (tail.asset) {
+        addLayer(
+            root,
+            "raccoon-tail",
+            `${base}colas/${tail.type || "simple"}/${cleanFile(tail.asset)}`
+        );
+    }
+
+    // Cuerpo
+
+    addLayer(
+        root,
+        "raccoon-color",
+        `${base}colores/${colorFile}`
+    );
+
+    // Orejas
+
+    if (ears.asset) {
+        addLayer(
+            root,
+            "raccoon-ears",
+            `${base}orejas/${ears.type || "polygon"}/${cleanFile(ears.asset)}`
+        );
+    }
+
+    // Personalidad
+
+    const personalityFiles = {
+        silly: "16 silly.png",
+        diva: "17 diva.png",
+        sensible: "18 sensible.png",
+        serio: "19 serio.png",
+        flojo: "20 flojo.png",
+        forro: "21 forro.png"
+    };
+
+    const personalityValue = String(
+        a.personality || pet.personality || ""
+    )
+        .replace(/\.png$/i, "")
+        .trim();
+
+    let personalityFile;
+
+    if (/^\d/.test(personalityValue)) {
+        personalityFile = `${personalityValue}.png`;
+    } else {
+        personalityFile = personalityFiles[
+            personalityValue.toLowerCase()
+        ];
+    }
+
+    if (personalityFile) {
+        addLayer(
+            root,
+            "raccoon-personality",
+            `${base}personalidades/${personalityFile}`
+        );
+    }
+
+    // Lineart principal
+
+    addLayer(
+        root,
+        "raccoon-lineart",
+        `${base}22 lineart principal.png`
+    );
+}
+
+// ==================================================
+// DIBUJAR UNA MASCOTA
+// ==================================================
 // ==================================================
 // DIBUJAR UNA MASCOTA
 // ==================================================
@@ -292,10 +436,13 @@ function renderPet(pet) {
     } else if (pet.species === "bunny") {
         renderBunny(art, pet);
 
-    } else {
-        // Marcador temporal para especies
-        // cuyo renderizador todavía no está conectado.
+    } else if (pet.species === "kiwi") {
+        renderKiwi(art, pet);
 
+    } else if (pet.species === "raccoon") {
+        renderRaccoon(art, pet);
+
+    } else {
         const placeholder = document.createElement("span");
         placeholder.className = "pet-placeholder";
         placeholder.textContent = "🐾";
@@ -305,7 +452,6 @@ function renderPet(pet) {
 
     return art;
 }
-
 
 // ==================================================
 // CREAR TARJETA DE MASCOTA
