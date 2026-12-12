@@ -1,4 +1,3 @@
-
 import { personalityAssets } from "./bunny-attributes.js";
 
 // CATÁLOGO DE MASCOTAS DE MERAPETS
@@ -28,7 +27,6 @@ export const PET_SPECIES = [
         description: "Un pequeño pájaro con mucho carácter.",
         icon: "🐤",
 
-        // Imagen ilustrativa, NO es la mascota del jugador.
         preview: null,
 
         betaOnly: false,
@@ -41,6 +39,26 @@ export const PET_SPECIES = [
             { id: "sensible", name: "Sensible" },
             { id: "serio", name: "Serio" },
             { id: "silly", name: "Silly" }
+        ]
+    },
+
+    {
+        id: "raccoon",
+        name: "Mapache",
+        description: "Un pequeño mapache con una personalidad única.",
+        icon: "🦝",
+
+        preview: null,
+
+        betaOnly: true,
+
+        personalities: [
+            { id: "silly", name: "Silly" },
+            { id: "diva", name: "Diva" },
+            { id: "sensible", name: "Sensible" },
+            { id: "serio", name: "Serio" },
+            { id: "flojo", name: "Flojo" },
+            { id: "forro", name: "Forro" }
         ]
     },
 
