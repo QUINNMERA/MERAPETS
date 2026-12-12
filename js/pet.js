@@ -151,58 +151,68 @@ function renderPet(pet) {
     }
 
     // MAPACHE
-    else if (pet.species === "raccoon") {
-        const base = "assets/pets/raccoon/239 sin título/";
-        const ears = a.ears || {};
-        const tail = a.tail || {};
+    
+else if (pet.species === "raccoon") {
+    const base = "assets/pets/raccoon/239 sin título/";
+    const ears = a.ears || {};
+    const tail = a.tail || {};
 
-        // Cola
-        if (tail.asset) {
-            addLayer(
-                `${base}colas/${tail.type || "simple"}/${tail.asset}`,
-                "raccoon-tail"
-            );
-        }
+    // Colores
+    const colorFiles = {
+        gris: "23 gris.png",
+        azul: "24 azul.png",
+        verde: "25 verde.png",
+        lila: "26 lila.png",
+        rosa: "27 rosa.png"
+    };
 
-        // Color
+    const colorKey = String(a.color || "gris").toLowerCase();
+    const colorFile = colorFiles[colorKey] || cleanFile(a.color);
+
+    // Cola
+    if (tail.asset) {
         addLayer(
-            `${base}colores/${a.color || "23 gris.png"}`,
-            "raccoon-color"
+            `${base}colas/${tail.type || "simple"}/${cleanFile(tail.asset)}`,
+            "raccoon-tail"
         );
-
-        // Orejas
-        if (ears.asset) {
-            addLayer(
-                `${base}orejas/${ears.type || "polygon"}/${ears.asset}`,
-                "raccoon-ears"
-            );
-        }
-
-        // Personalidad
-        const personalityFile = a.personality || pet.personality;
-
-        if (personalityFile) {
-            const personalityMap = {
-                silly: "16 silly.png",
-                diva: "17 diva.png",
-                sensible: "18 sensible.png",
-                serio: "19 serio.png",
-                flojo: "20 flojo.png",
-                forro: "21 forro.png"
-            };
-
-            const key = String(personalityFile).replace(".png", "");
-
-            const file = /^\d/.test(key)
-                ? key
-                : (personalityMap[key] || cleanFile(key));
-
-            addLayer(`${base}${file}`, "raccoon-personality");
-        }
-
-        // Lineart
-        addLayer(`${base}22 lineart principal.png`, "raccoon-lineart");
     }
+
+    // Cuerpo
+    addLayer(`${base}colores/${colorFile}`, "raccoon-color");
+
+    // Orejas
+    if (ears.asset) {
+        addLayer(
+            `${base}orejas/${ears.type || "polygon"}/${cleanFile(ears.asset)}`,
+            "raccoon-ears"
+        );
+    }
+
+    // Personalidad
+    const personalityFiles = {
+        silly: "16 silly.png",
+        diva: "17 diva.png",
+        sensible: "18 sensible.png",
+        serio: "19 serio.png",
+        flojo: "20 flojo.png",
+        forro: "21 forro.png"
+    };
+
+    const personalityValue = String(a.personality || pet.personality || "")
+        .replace(/\.png$/i, "");
+
+    const personalityFile = /^\d/.test(personalityValue)
+        ? `${personalityValue}.png`
+        : personalityFiles[personalityValue.toLowerCase()];
+
+    if (personalityFile) {
+        addLayer(`${base}${personalityFile}`, "raccoon-personality");
+    }
+
+    // Lineart
+    addLayer(`${base}22 lineart principal.png`, "raccoon-lineart");
+}
+
 }
 
 // ==========================================
