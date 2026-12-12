@@ -1,0 +1,215 @@
+/* =========================================================
+   MERAPETS | UI GLOBAL
+   Cargalo ANTES del CSS específico de cada página.
+
+   IMPORTANTE:
+   1. Ajustá las rutas de las imágenes en :root para que coincidan
+      con los nombres y carpetas reales de tus assets.
+   2. El botón rosa que ya dibujaste es el estado PRESIONADO.
+      Por eso el estado normal se construye con CSS y el asset se
+      aplica al presionarlo.
+   3. El Raccoon Creator puede seguir usando solamente su CSS propio.
+   ========================================================= */
+
+:root {
+    /* Paleta de MeraPets */
+    --ui-brown: #75474d;
+    --ui-pink: #f0a5ac;
+    --ui-green: #a0c27d;
+    --ui-light-green: #c8dca9;
+    --ui-cream: #fffdf4;
+    --ui-text: #75474d;
+
+    /* Cambiá estas rutas por las ubicaciones reales de tus archivos. */
+    --ui-grass-image: url("../assets/UI/pasto.png");
+    --ui-button-pressed-image: url("../assets/UI/botonPresionado.png");
+    --ui-border-general-image: url("../assets/UI/borde.png");
+    --ui-border-success-image: url("../assets/UI/BordeVerdeSolido.png");
+    --ui-border-warning-image: url("../assets/UI/advertencia.png");
+
+    --ui-font: "Nunito", sans-serif;
+    --ui-radius: 14px;
+    --ui-shadow: 0 3px 0 rgba(117, 71, 77, 0.28);
+}
+
+/* ---------- Base de todas las páginas ---------- */
+
+body {
+    margin: 0;
+    color: var(--ui-text);
+    font-family: var(--ui-font);
+    background-color: #f7f4e9;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    color: var(--ui-text);
+}
+
+/* Pasto decorativo automático en el borde inferior de cada página
+   que cargue ui.css. Se repite horizontalmente, nunca verticalmente. */
+body::after {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 90px;
+    background-image: var(--ui-grass-image);
+    background-repeat: repeat-x;
+    background-position: bottom center;
+    background-size: auto 90px;
+    pointer-events: none;
+}
+
+/* El contenido debe quedar por encima del pasto decorativo. */
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Botones globales ---------- */
+
+/* Se aplica automáticamente a los botones HTML de la página. */
+button,
+.ui-button {
+    appearance: none;
+    border: 2px solid var(--ui-brown);
+    border-radius: 12px;
+    padding: 9px 17px;
+    background: var(--ui-pink);
+    color: var(--ui-brown);
+    font-family: var(--ui-font);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--ui-shadow);
+    transition: transform 100ms ease, filter 100ms ease, box-shadow 100ms ease;
+}
+
+button:hover,
+.ui-button:hover {
+    filter: brightness(1.04);
+}
+
+/* Tu imagen rosa se usa en el estado presionado. */
+button:active,
+.ui-button:active {
+    background-image: var(--ui-button-pressed-image);
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+button:disabled,
+.ui-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: grayscale(0.25);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Variantes opcionales para botones secundarios. */
+.ui-button--green {
+    background-color: var(--ui-light-green);
+}
+
+.ui-button--plain {
+    background: var(--ui-cream);
+}
+
+/* ---------- Ventanas y paneles ---------- */
+
+.ui-window {
+    box-sizing: border-box;
+    padding: 22px;
+    color: var(--ui-text);
+    background-color: var(--ui-cream);
+    border: 18px solid transparent;
+    border-image-source: var(--ui-border-general-image);
+    border-image-slice: 90 fill;
+    border-image-width: 18px;
+    border-image-repeat: stretch;
+}
+
+/* ---------- Mensajes ---------- */
+
+.ui-message {
+    box-sizing: border-box;
+    padding: 20px;
+    color: var(--ui-text);
+    background-color: var(--ui-cream);
+    border: 18px solid transparent;
+    border-image-source: var(--ui-border-general-image);
+    border-image-slice: 90 fill;
+    border-image-width: 18px;
+    border-image-repeat: stretch;
+}
+
+.ui-message--success {
+    border-image-source: var(--ui-border-success-image);
+}
+
+.ui-message--warning {
+    border-image-source: var(--ui-border-warning-image);
+}
+
+/* ---------- Campos de formulario ---------- */
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+.ui-input {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 9px 12px;
+    color: var(--ui-text);
+    background: var(--ui-cream);
+    border: 2px solid var(--ui-brown);
+    border-radius: 10px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.ui-input:focus {
+    border-color: var(--ui-pink);
+    box-shadow: 0 0 0 3px rgba(240, 165, 172, 0.3);
+}
+
+/* ---------- Utilidades ---------- */
+
+.ui-title {
+    color: var(--ui-brown);
+    font-family: var(--ui-font);
+    font-weight: 900;
+}
+
+.ui-divider {
+    height: 3px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--ui-light-green);
+}
+
+/* Accesibilidad: respeta la preferencia de movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
