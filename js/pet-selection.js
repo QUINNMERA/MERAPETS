@@ -237,7 +237,122 @@ function generateKiwiAppearance() {
     };
 }
 
+// GENERAR APARIENCIA ALEATORIA DE MAPACHE
+function generateRaccoonAppearance() {
+    const colors = [
+        "gris",
+        "azul",
+        "verde",
+        "lila",
+        "rosa"
+    ];
 
+    const earTypes = [
+        "caidas",
+        "peludas",
+        "polygon",
+        "puntiagudas"
+    ];
+
+    const tailTypes = [
+        "largas",
+        "puntiagudas",
+        "simple"
+    ];
+
+    const personalities = [
+        "silly",
+        "diva",
+        "sensible",
+        "serio",
+        "flojo",
+        "forro"
+    ];
+
+    const color = randomItem(colors);
+    const earType = randomItem(earTypes);
+    const tailType = randomItem(tailTypes);
+
+    const earColors = {
+        caidas: {
+            rosa: "38 cai-rosas.png",
+            lila: "39 cai-moradas.png",
+            verde: "40 cai-verdes.png",
+            azul: "41 cai-azules.png",
+            gris: "42 cai-grises.png"
+        },
+        peludas: {
+            rosa: "33 pel-rosa.png",
+            lila: "34 pel-lila.png",
+            verde: "35 pel-verde.png",
+            azul: "36 pel-azul.png",
+            gris: "37 pel-grises.png"
+        },
+        polygon: {
+            rosa: "28 pol-rosa.png",
+            lila: "29 pol-lila.png",
+            verde: "30 pol-verde.png",
+            azul: "31 pol-azul.png",
+            gris: "32 pol-gris.png"
+        },
+        puntiagudas: {
+            rosa: "43 punt-rosas.png",
+            lila: "44 punt-moradas.png",
+            verde: "45 punt-verdes.png",
+            azul: "46 punt-azules.png",
+            gris: "47 punt-grises.png"
+        }
+    };
+
+    const tailColors = {
+        largas: {
+            rosa: "06 lar-rosa.png",
+            lila: "07 lar-lila.png",
+            verde: "08 lar-verde.png",
+            azul: "09 lar-azul.png",
+            gris: "10 lar-gris.png"
+        },
+        puntiagudas: {
+            rosa: "01 punt-rosa.png",
+            lila: "02 punt-lila.png",
+            verde: "03 punt-verde.png",
+            gris: "04 punt-gris.png",
+            azul: "05 punt-azul.png"
+        },
+        simple: {
+            rosa: "11 simp-rosa.png",
+            lila: "12 simp-lila.png",
+            verde: "13 simp-verde.png",
+            azul: "14 simp-azul.png",
+            gris: "15 simp-gris.png"
+        }
+    };
+
+    const personalityFiles = {
+        silly: "16 silly.png",
+        diva: "17 diva.png",
+        sensible: "18 sensible.png",
+        serio: "19 serio.png",
+        flojo: "20 flojo.png",
+        forro: "21 forro.png"
+    };
+
+    return {
+        color: color,
+
+        ears: {
+            type: earType,
+            asset: earColors[earType][color]
+        },
+
+        tail: {
+            type: tailType,
+            asset: tailColors[tailType][color]
+        },
+
+        personality: personalityFiles[selectedPersonality]
+    };
+}
 // GENERAR APARIENCIA SEGÚN ESPECIE
 function generateAppearance() {
     if (selectedSpecies.id === "bunny") {
@@ -248,9 +363,12 @@ function generateAppearance() {
         return generateKiwiAppearance();
     }
 
+    if (selectedSpecies.id === "raccoon") {
+        return generateRaccoonAppearance();
+    }
+
     throw new Error("Esta especie todavía no tiene apariencia aleatoria configurada.");
 }
-
 
 // GUARDAR MASCOTA EN SUPABASE
 async function savePet() {
