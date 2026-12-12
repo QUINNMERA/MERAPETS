@@ -13,14 +13,12 @@
     --ui-cream: #fffdf4;
     --ui-text: #75474d;
 
-    /* ASSETS */
-    --ui-grass-image: url("../assets/UI/pasto.png");
-    --ui-button-pressed-image: url("../assets/UI/botonPresionado.png");
+   --ui-grass-image: url("../../assets/UI/pasto.png");
+--ui-button-pressed-image: url("../../assets/UI/botonPresionado.png");
 
-    --ui-border-general-image: url("../assets/UI/borde.png");
-    --ui-border-success-image: url("../assets/UI/BordeVerdeSolido.png");
-    --ui-border-warning-image: url("../assets/UI/advertencia.png");
-
+--ui-border-general-image: url("../../assets/UI/borde.png");
+--ui-border-success-image: url("../../assets/UI/BordeVerdeSolido.png");
+--ui-border-warning-image: url("../../assets/UI/advertencia.png");
     /* CONFIGURACIÓN */
     --ui-font: "Nunito", sans-serif;
     --ui-radius: 14px;
