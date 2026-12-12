@@ -148,22 +148,50 @@ function stopDragging(event) {
     draggedFood = null;
 }
 
-// Alimentar mascota
-function feedPet(foodId) {
+async function feedPet(foodId) {
     const food = foods[foodId];
 
-    if (!food || food.amount <= 0) return;
+    if (!food || food.amount <= 0 || food.isFeeding) return;
 
-    document.dispatchEvent(
-        new CustomEvent("merapets:feed", {
-            detail: {
-                itemId: food.id,
-                foodId,
-                foodName: food.name,
-                effects: food.effects
+    // Evitar dobles clics mientras se procesa el consumo.
+    food.isFeeding = true;
+
+    try {
+        const { data: newQuantity, error } = await supabase.rpc(
+            "consume_inventory_item",
+            {
+                p_item_id: food.id
             }
-        })
-    );
+        );
+
+        if (error) {
+            console.error("Error consumiendo alimento:", error);
+            return;
+        }
+
+        // Actualizar cantidad con el valor devuelto por Supabase.
+        food.amount = newQuantity;
+
+        renderInventory();
+
+        // Avisar al sistema de mascotas.
+        document.dispatchEvent(
+            new CustomEvent("merapets:feed", {
+                detail: {
+                    itemId: food.id,
+                    foodId,
+                    foodName: food.name,
+                    effects: food.effects
+                }
+            })
+        );
+
+    } catch (error) {
+        console.error("Error alimentando mascota:", error);
+
+    } finally {
+        food.isFeeding = false;
+    }
 }
 
 // Inicializar
