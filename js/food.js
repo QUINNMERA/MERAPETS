@@ -1,53 +1,4 @@
-//MOVER CONST FOOD DESPUÈS A OTRO ARCHIVO W
-const foods = {
-    pancho: {
-        name: "Pancho",
-        image: "assets/food/pancho.png",
-        amount: 3,
-        effects: {
-            hunger: 30,
-            energy: 0,
-            happiness: 5,
-            hygiene: 0
-        }
-    },
-
-    bebida: {
-        name: "Bebida energética",
-        image: "assets/food/bebida.png",
-        amount: 3,
-        effects: {
-            hunger: 5,
-            energy: 30,
-            happiness: 5,
-            hygiene: 0
-        }
-    },
-
-    torta: {
-        name: "Torta de frutilla",
-        image: "assets/food/torta.png",
-        amount: 3,
-        effects: {
-            hunger: 20,
-            energy: 0,
-            happiness: 25,
-            hygiene: 0
-        }
-    },
-
-    empanada: {
-        name: "Empanada",
-        image: "assets/food/empanada.png",
-        amount: 3,
-        effects: {
-            hunger: 35,
-            energy: 0,
-            happiness: 5,
-            hygiene: 0
-        }
-    }
-};
+let foods = {};
 
 const inventory = document.getElementById("food-inventory");
 const petArt = document.getElementById("pet-art");
@@ -55,36 +6,56 @@ const petArt = document.getElementById("pet-art");
 let draggedFood = null;
 let foodGhost = null;
 
-// Crear inventario
-function renderInventory() {
-    inventory.innerHTML = "";
+// Cargar comidas desde Supabase
+async function loadFoodInventory() {
+    const { data: { user }, error: authError } =
+        await supabase.auth.getUser();
 
-    Object.entries(foods).forEach(([id, food]) => {
-        const item = document.createElement("div");
-        item.className = "food-item";
+    if (authError || !user) {
+        console.error("No se pudo obtener el usuario.");
+        return;
+    }
 
-        item.innerHTML = `
-            <img src="${food.image}" alt="${food.name}">
-            <span class="food-amount">${food.amount}</span>
-        `;
+    const { data, error } = await supabase
+        .from("inventory")
+        .select(`
+            item_id,
+            quantity,
+            items (
+                id,
+                name,
+                slug,
+                category,
+                metadata
+            )
+        `)
+        .eq("owner_id", user.id);
 
-        item.title = food.name;
+    if (error) {
+        console.error("Error cargando inventario:", error);
+        return;
+    }
 
-        if (food.amount <= 0) {
-            item.classList.add("empty");
+    foods = {};
+
+    data.forEach(row => {
+        const item = row.items;
+
+        if (!item || !["food", "dessert"].includes(item.category)) {
+            return;
         }
 
-        item.addEventListener("pointerdown", (event) => {
-            if (food.amount <= 0) return;
-
-            event.preventDefault();
-            startDragging(id, event);
-        });
-
-        inventory.appendChild(item);
+        foods[item.slug] = {
+            id: item.id,
+            name: item.name,
+            image: item.metadata?.image,
+            amount: row.quantity,
+            effects: item.metadata?.effects || {}
+        };
     });
-}
 
+    renderInventory();
+}
 // Empezar a arrastrar
 function startDragging(foodId, event) {
     draggedFood = foodId;
@@ -131,26 +102,20 @@ function stopDragging(event) {
     draggedFood = null;
 }
 
-// Alimentar mascota
 function feedPet(foodId) {
     const food = foods[foodId];
 
     if (!food || food.amount <= 0) return;
 
-    food.amount--;
-
-    // Avisar al sistema de mascotas qué alimento se utilizó.
     document.dispatchEvent(
         new CustomEvent("merapets:feed", {
             detail: {
+                itemId: food.id,
                 foodId,
                 foodName: food.name,
                 effects: food.effects
             }
         })
     );
-
-    renderInventory();
 }
-
 renderInventory();

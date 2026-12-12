@@ -704,25 +704,72 @@ async function loadPets() {
     }
 }
 
-
 // ==================================================
 // BOTÓN DE INICIO
 // ==================================================
 
-startButton.addEventListener("click", () => {
-    if (selectedPets.size !== currentMode) return;
+let startingExpedition = false;
 
-    const selectedPetData = playerPets.filter(
-        pet => selectedPets.has(pet.id)
-    );
+async function startExpedition() {
+    if (startingExpedition) return;
 
-    console.log("Equipo seleccionado:", selectedPetData);
-    console.log("Modalidad:", currentMode);
-    console.log("Eventos:", modeEvents[currentMode]);
+    if (selectedPets.size !== currentMode) {
+        return;
+    }
 
-    startMessage.textContent =
-        "¡Equipo confirmado! El inicio real se conectará en la siguiente etapa.";
-});
+    startingExpedition = true;
+    startButton.disabled = true;
+
+    startMessage.textContent = "Preparando la expedición...";
+
+    try {
+        const petIds = Array.from(selectedPets);
+
+        const { data, error } = await supabase.rpc(
+            "start_expedition",
+            {
+                p_pet_ids: petIds,
+                p_biome: "pradera"
+            }
+        );
+
+        if (error) throw error;
+
+        if (!data?.success || !data?.expedition_id) {
+            throw new Error(
+                "Supabase no devolvió una expedición válida."
+            );
+        }
+
+        console.log("Expedición creada:", data);
+
+        startMessage.textContent =
+            `¡Expedición iniciada! Se generaron ${data.events_total} eventos.`;
+
+        petMessage.textContent =
+            `ID de expedición: ${data.expedition_id}`;
+
+        // Limpiar la selección.
+        selectedPets.clear();
+
+        // Volver a cargar las mascotas disponibles.
+        await loadPets();
+
+    } catch (error) {
+        console.error("Error iniciando expedición:", error);
+
+        startMessage.textContent =
+            "No se pudo iniciar la expedición: " + error.message;
+
+        startButton.disabled = false;
+
+    } finally {
+        startingExpedition = false;
+        updateSelectionUI();
+    }
+}
+
+startButton.addEventListener("click", startExpedition);
 
 
 // ==================================================
